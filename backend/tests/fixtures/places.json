@@ -1,0 +1,43 @@
+{
+ "results": [
+  {
+   "id": 1,
+   "name": "Izmira",
+   "latitude": 41.9,
+   "longitude": 25.9,
+   "feature_code": "PPL",
+   "country_code": "BG",
+   "country": "Bulgaristan",
+   "admin1": "Haskovo"
+  },
+  {
+   "id": 311046,
+   "name": "İzmir",
+   "latitude": 38.41273,
+   "longitude": 27.13838,
+   "feature_code": "PPLA",
+   "country_code": "TR",
+   "country": "Türkiye Cumhuriyeti",
+   "admin1": "İzmir"
+  },
+  {
+   "id": 3,
+   "name": "İzmirli",
+   "latitude": 40.9,
+   "longitude": 31.1,
+   "feature_code": "PPL",
+   "country_code": "TR",
+   "country": "Türkiye Cumhuriyeti",
+   "admin1": "Düzce"
+  },
+  {
+   "id": 4,
+   "name": "Boz Dağ",
+   "latitude": 38.3,
+   "longitude": 28.1,
+   "feature_code": "MTS",
+   "country_code": "TR",
+   "country": "Türkiye Cumhuriyeti"
+  }
+ ]
+}

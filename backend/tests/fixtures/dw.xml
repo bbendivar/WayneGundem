@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:sy="http://purl.org/rss/modules/syndication/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dwsyn="http://rss.dw.com/syndication/dwsyn/">
+ <channel rdf:about="https://rss.dw.com/syndication/feeds/rss-tur-all.1495.rdf">
+  <description>Turkish Homepage</description>
+  <link>https://www.dw.com/s-655?maca=tur-rss-tur-all-1495-rdf</link>
+  <title>DW-WORLD´s Turkish Homepage</title>
+  <sy:updatePeriod>hourly</sy:updatePeriod>
+  <sy:updateFequency>4</sy:updateFequency>
+  <sy:updateBase>2002-05-01T00:00:00Z</sy:updateBase>
+  <dc:date>2026-12-26T11:52:47Z</dc:date>
+  <image rdf:resource="https://rss.dw.com/images/DW-L-RGB_whitebg.png"/>
+  <items>
+   <rdf:Seq>
+    <rdf:li rdf:resource="https://www.dw.com/tr/kuzey-kıbrıs-ta-birleşme-yanlısı-partiler-koalisyon-hükümeti-kuruyor/a-80297848?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/el-nino-ekvador-u-vurdu-sel-ve-heyelanda-en-az-17-ölü/a-80297322?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/endonezya-dan-reuters-haberine-yalanlama-türkiye-den-s-400-almıyoruz/a-80297318?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/almanya-daki-o-türk-sokağı-şimdi-belgesel-oldu/a-80287891?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/alman-ordusuna-rekor-bütçe-savunma-gücü-nasıl-değişecek/a-80241230?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/almanya-cumhurbaşkanı-ndan-son-noel-konuşmasında-çeşitlilik-övgüsü/a-80296055?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/ekrem-i̇mamoğlu-diploma-iptaliyle-ilgili-aynı-gün-iki-ayrı-duruşma/a-80295576?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/reuters-türkiye-s-400-leri-endonezya-ya-gönderiyor/a-80294464?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/gazeteci-tuğba-tekerek-101-gün-sonra-tahliye-edildi/a-80291922?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/avrupa-da-seçim-maratonu-2027-aşırı-sağcı-partilerin-yılı-mı-olacak/a-80287620?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/darp-iddiaları-ve-istifalar-yeniden-refah-ta-neler-oluyor/a-80293374?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/almanya-afd-li-bakandan-partililer-için-silah-ruhsatı-hamlesi/a-80293242?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/koronavirüs-ve-grip-yayılıyor-almanya-ve-türkiye-de-artış/a-80293247?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/almanya-zor-zamanda-bile-bağışlar-yüksek-seviyede/a-80292968?maca=tur-rss-tur-all-1495-rdf"/>
+    <rdf:li rdf:resource="https://www.dw.com/tr/kapanacak-ford-fabrikası-yerine-i̇srailli-silah-şirketi-mi-geliyor/a-80292709?maca=tur-rss-tur-all-1495-rdf"/>
+   </rdf:Seq>
+  </items>
+ </channel>
+ <image rdf:about="https://rss.dw.com/images/DW-L-RGB_whitebg.png">
+  <url>https://rss.dw.com/images/DW-L-RGB_whitebg.png</url>
+  <link>https://www.dw.com/s-655?maca=tur-rss-tur-all-1495-rdf</link>
+  <title>DW</title>
+  <description>News, Analysis and Service from Germany and Europe - in 30 Languages</description>
+ </image>
+ <item rdf:about="https://www.dw.com/tr/kuzey-kıbrıs-ta-birleşme-yanlısı-partiler-koalisyon-hükümeti-kuruyor/a-80297848?maca=tur-rss-tur-all-1495-rdf">
+  <title>Kuzey Kıbrıs&apos;ta birleşme yanlısı partiler koalisyon hükümeti kuruyor</title>
+  <link>https://www.dw.com/tr/kuzey-kıbrıs-ta-birleşme-yanlısı-partiler-koalisyon-hükümeti-kuruyor/a-80297848?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Kuzey Kıbrıs&apos;ta seçimlerin galibi CTP, koalisyon hükümeti için TDP ile anlaştı. Böylece Ada&apos;nın Türk tarafında 2019&apos;dan bu yana ilk kez hem cumhurbaşkanı hem de hükümet, federasyon yanlısı bir çizgide buluşmuş olacak.</description>
+  <dc:date>2026-12-26T11:32:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80297848</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/el-nino-ekvador-u-vurdu-sel-ve-heyelanda-en-az-17-ölü/a-80297322?maca=tur-rss-tur-all-1495-rdf">
+  <title>El Nino Ekvador&apos;u vurdu: Sel ve heyelanda en az 17 ölü</title>
+  <link>https://www.dw.com/tr/el-nino-ekvador-u-vurdu-sel-ve-heyelanda-en-az-17-ölü/a-80297322?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>El Nino&apos;nun yoğun etkisi altında kalan Ekvador&apos;da yaşanan sel ve toprak kaymaları sonucu en az 17 kişi hayatını kaybetti.</description>
+  <dc:date>2026-12-26T08:39:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80297322</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/endonezya-dan-reuters-haberine-yalanlama-türkiye-den-s-400-almıyoruz/a-80297318?maca=tur-rss-tur-all-1495-rdf">
+  <title>Endonezya&apos;dan Reuters haberine yalanlama: Türkiye&apos;den S-400 almıyoruz</title>
+  <link>https://www.dw.com/tr/endonezya-dan-reuters-haberine-yalanlama-türkiye-den-s-400-almıyoruz/a-80297318?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Endonezya&apos;nın Türkiye&apos;den S-400 füze savunma sistemi alacağını iddia eden Reuters&apos;ın haberi, bu ülke tarafından yalanlandı.</description>
+  <dc:date>2026-12-26T08:33:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80297318</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/almanya-daki-o-türk-sokağı-şimdi-belgesel-oldu/a-80287891?maca=tur-rss-tur-all-1495-rdf">
+  <title>Almanya&apos;daki o Türk sokağı şimdi belgesel oldu</title>
+  <link>https://www.dw.com/tr/almanya-daki-o-türk-sokağı-şimdi-belgesel-oldu/a-80287891?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Almanya&apos;daki Türkler için bir sokaktan çok daha fazlası olan Köln&apos;deki Keup Caddesi belgesele konu oldu. Yönetmen Ufuk Cam, göçün, dayanışmanın ve aidiyetin izini sürdüğü belgeseli DW Türkçe&apos;ye anlattı.</description>
+  <dc:date>2026-12-26T07:21:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80287891</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/alman-ordusuna-rekor-bütçe-savunma-gücü-nasıl-değişecek/a-80241230?maca=tur-rss-tur-all-1495-rdf">
+  <title>Alman ordusuna rekor bütçe: Savunma gücü nasıl değişecek?</title>
+  <link>https://www.dw.com/tr/alman-ordusuna-rekor-bütçe-savunma-gücü-nasıl-değişecek/a-80241230?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Alman ordusuna 2027&apos;de tarihinde görülmemiş miktarda kaynak ayrılıyor. Ancak rekor bütçe bazı soruları da beraberinde getiriyor. Ordu doğru silahları mı satın alıyor? Binlerce yeni asker bulabilecek mi?</description>
+  <dc:date>2026-12-26T07:18:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80241230</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/almanya-cumhurbaşkanı-ndan-son-noel-konuşmasında-çeşitlilik-övgüsü/a-80296055?maca=tur-rss-tur-all-1495-rdf">
+  <title>Almanya Cumhurbaşkanı&apos;ndan son Noel konuşmasında &quot;çeşitlilik&quot; övgüsü</title>
+  <link>https://www.dw.com/tr/almanya-cumhurbaşkanı-ndan-son-noel-konuşmasında-çeşitlilik-övgüsü/a-80296055?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Almanya Cumhurbaşkanı Frank-Walter Steinmeier son Noel konuşmasında, Alman demokrasisinin bazılarının inandığından daha güçlü olduğunu savundu ve çeşitlilik övgüsünde bulundu, bazı meslek gruplarına ayrıca teşekkür etti.</description>
+  <dc:date>2026-12-25T13:52:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80296055</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/ekrem-i̇mamoğlu-diploma-iptaliyle-ilgili-aynı-gün-iki-ayrı-duruşma/a-80295576?maca=tur-rss-tur-all-1495-rdf">
+  <title>Ekrem İmamoğlu: Diploma iptaliyle ilgili aynı gün iki ayrı duruşma</title>
+  <link>https://www.dw.com/tr/ekrem-i̇mamoğlu-diploma-iptaliyle-ilgili-aynı-gün-iki-ayrı-duruşma/a-80295576?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Ekrem İmamoğlu, YÖK üyelerinin kişiler verilerini ifşa ettiği ve 1990 yılında yaptığı yatay geçişle ilgili &quot;resmî belgede sahtecilik&quot; suçlamalarıyla yargılandığı iki ayrı davada aynı gün hâkim karşısına çıktı.</description>
+  <dc:date>2026-12-25T13:15:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80295576</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/reuters-türkiye-s-400-leri-endonezya-ya-gönderiyor/a-80294464?maca=tur-rss-tur-all-1495-rdf">
+  <title>Reuters: Türkiye S-400&apos;leri Endonezya&apos;ya gönderiyor</title>
+  <link>https://www.dw.com/tr/reuters-türkiye-s-400-leri-endonezya-ya-gönderiyor/a-80294464?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Türkiye, ABD&apos;den F-35 savaş uçakları almasının önünü kapatan Rus S-400 füze savunma sistemlerini Endonezya&apos;ya gönderiyor.</description>
+  <dc:date>2026-12-25T08:50:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80294464</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/gazeteci-tuğba-tekerek-101-gün-sonra-tahliye-edildi/a-80291922?maca=tur-rss-tur-all-1495-rdf">
+  <title>Gazeteci Tuğba Tekerek 101 gün sonra tahliye edildi</title>
+  <link>https://www.dw.com/tr/gazeteci-tuğba-tekerek-101-gün-sonra-tahliye-edildi/a-80291922?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Gazeteci Tuğba Tekerek ve Kaos GL yöneticilerinin yargılandığı davanın ilk duruşmasında tutuklu sanıkların tümü tahliye edildi. Tuğba Tekerek&apos;i cezaevi çıkışında ailesi, arkadaşları ve meslektaşları karşıladı.</description>
+  <dc:date>2026-12-25T07:43:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80291922</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/avrupa-da-seçim-maratonu-2027-aşırı-sağcı-partilerin-yılı-mı-olacak/a-80287620?maca=tur-rss-tur-all-1495-rdf">
+  <title>Avrupa&apos;da seçim maratonu: 2027 aşırı sağcı partilerin yılı mı olacak?</title>
+  <link>https://www.dw.com/tr/avrupa-da-seçim-maratonu-2027-aşırı-sağcı-partilerin-yılı-mı-olacak/a-80287620?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Avrupa&apos;da 2027 yılında birçok ülkede sandığa gidilecek ve aşırı sağcı partiler bu seçimlerden zaferle çıkabilir. Peki, bu durum AB için ne anlama geliyor?</description>
+  <dc:date>2026-12-25T07:07:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80287620</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/darp-iddiaları-ve-istifalar-yeniden-refah-ta-neler-oluyor/a-80293374?maca=tur-rss-tur-all-1495-rdf">
+  <title>Darp iddiaları ve istifalar: Yeniden Refah&apos;ta neler oluyor?</title>
+  <link>https://www.dw.com/tr/darp-iddiaları-ve-istifalar-yeniden-refah-ta-neler-oluyor/a-80293374?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Yeniden Refah Partisi&apos;nde Ali Yüksel&apos;in ardından Suat Kılıç da istifa etti. Parti yönetimindeki görüş ayrılıkları, darp suçlamaları ve geçmişe uzanan tartışmalar krizin odağında.</description>
+  <dc:date>2026-12-24T19:49:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80293374</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/almanya-afd-li-bakandan-partililer-için-silah-ruhsatı-hamlesi/a-80293242?maca=tur-rss-tur-all-1495-rdf">
+  <title>Almanya: AfD&apos;li bakandan partililer için silah ruhsatı hamlesi</title>
+  <link>https://www.dw.com/tr/almanya-afd-li-bakandan-partililer-için-silah-ruhsatı-hamlesi/a-80293242?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Saksonya-Anhalt eyaletinin aşırı sağcı AfD&apos;li içişleri bakanı, parti arkadaşlarının silah ruhsatlarını iptal eden uygulamayı durduruyor. Bakan Büttner, amacının silah sahiplerini &quot;rahatlatmak&quot; olduğunu belirtti.</description>
+  <dc:date>2026-12-24T18:50:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80293242</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/koronavirüs-ve-grip-yayılıyor-almanya-ve-türkiye-de-artış/a-80293247?maca=tur-rss-tur-all-1495-rdf">
+  <title>Koronavirüs ve grip yayılıyor: Almanya ve Türkiye&apos;de artış</title>
+  <link>https://www.dw.com/tr/koronavirüs-ve-grip-yayılıyor-almanya-ve-türkiye-de-artış/a-80293247?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Almanya&apos;da Covid-19 vakaları bir haftada belirgin biçimde arttı. Yeni koronavirüs varyantları yayılırken Türkiye&apos;de de grip ve Covid-19 vakalarında artış yaşanıyor. Peki mevcut aşılar ne kadar koruyor?</description>
+  <dc:date>2026-12-24T18:41:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80293247</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/almanya-zor-zamanda-bile-bağışlar-yüksek-seviyede/a-80292968?maca=tur-rss-tur-all-1495-rdf">
+  <title>Almanya: Zor zamanda bile bağışlar yüksek seviyede</title>
+  <link>https://www.dw.com/tr/almanya-zor-zamanda-bile-bağışlar-yüksek-seviyede/a-80292968?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Almanya&apos;da enflasyon ve artan yaşam maliyetlerine rağmen yardım kuruluşlarına yapılan bağışlar yüksek seviyesini koruyor. Diakonie, Caritas ve Welthungerhilfe, halkın dayanışmasından memnun.</description>
+  <dc:date>2026-12-24T16:09:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80292968</dwsyn:contentID>
+ </item>
+ <item rdf:about="https://www.dw.com/tr/kapanacak-ford-fabrikası-yerine-i̇srailli-silah-şirketi-mi-geliyor/a-80292709?maca=tur-rss-tur-all-1495-rdf">
+  <title>Kapanacak Ford fabrikası yerine İsrailli silah şirketi mi geliyor?</title>
+  <link>https://www.dw.com/tr/kapanacak-ford-fabrikası-yerine-i̇srailli-silah-şirketi-mi-geliyor/a-80292709?maca=tur-rss-tur-all-1495-rdf</link>
+  <description>Almanya&apos;da Volkswagen&apos;in fabrikasından sonra, kapanacağı duyurulan Ford fabrikasında da silah üretilmesi planlanıyor.</description>
+  <dc:date>2026-12-24T14:19:00Z</dc:date>
+  <dc:subject>GÜNDEM</dc:subject>
+  <dc:language>tr</dc:language>
+  <dwsyn:contentID>80292709</dwsyn:contentID>
+ </item>
+</rdf:RDF>

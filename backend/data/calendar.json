@@ -1,0 +1,209 @@
+{
+  "groups": [
+    {
+      "source": {
+        "id": "diyanet",
+        "name": "Diyanet İşleri Başkanlığı",
+        "url": "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154"
+      },
+      "kind": "religious",
+      "dated": [
+        {
+          "date": "2027-01-04",
+          "title": "Miraç Kandili",
+          "note": "Gün batımıyla başlayan gece"
+        },
+        {
+          "date": "2027-01-22",
+          "title": "Berat Kandili",
+          "note": "Gün batımıyla başlayan gece"
+        },
+        {
+          "date": "2027-02-08",
+          "title": "Ramazan Başlangıcı"
+        },
+        {
+          "date": "2027-03-05",
+          "title": "Kadir Gecesi",
+          "note": "Gün batımıyla başlayan gece"
+        },
+        {
+          "date": "2027-03-08",
+          "title": "Ramazan Bayramı Arifesi",
+          "note": "Arife, 13.00’ten itibaren yarım gün tatil"
+        },
+        {
+          "date": "2027-03-09",
+          "end_date": "2027-03-11",
+          "title": "Ramazan Bayramı",
+          "note": "Resmî tatil"
+        },
+        {
+          "date": "2027-05-15",
+          "title": "Kurban Bayramı Arifesi",
+          "note": "Arife, 13.00’ten itibaren yarım gün tatil"
+        },
+        {
+          "date": "2027-05-16",
+          "end_date": "2027-05-19",
+          "title": "Kurban Bayramı",
+          "note": "Resmî tatil"
+        },
+        {
+          "date": "2027-06-06",
+          "title": "Hicrî Yılbaşı"
+        },
+        {
+          "date": "2027-06-15",
+          "title": "Aşure Günü"
+        },
+        {
+          "date": "2027-08-13",
+          "title": "Mevlid Kandili",
+          "note": "Gün batımıyla başlayan gece"
+        },
+        {
+          "date": "2027-11-29",
+          "title": "Üç Ayların Başlangıcı"
+        },
+        {
+          "date": "2027-12-02",
+          "title": "Regaib Kandili",
+          "note": "Gün batımıyla başlayan gece"
+        },
+        {
+          "date": "2027-12-24",
+          "title": "Miraç Kandili",
+          "note": "Gün batımıyla başlayan gece"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "resmi-tatiller",
+        "name": "2429 sayılı Kanun (Diyanet listesi)",
+        "url": "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=159"
+      },
+      "kind": "public_holiday",
+      "yearly": [
+        {
+          "day": "01-01",
+          "title": "Yılbaşı"
+        },
+        {
+          "day": "04-23",
+          "title": "Ulusal Egemenlik ve Çocuk Bayramı"
+        },
+        {
+          "day": "05-01",
+          "title": "Emek ve Dayanışma Günü"
+        },
+        {
+          "day": "05-19",
+          "title": "Atatürk’ü Anma, Gençlik ve Spor Bayramı"
+        },
+        {
+          "day": "07-15",
+          "title": "Demokrasi ve Millî Birlik Günü"
+        },
+        {
+          "day": "08-30",
+          "title": "Zafer Bayramı"
+        },
+        {
+          "day": "10-28",
+          "title": "Cumhuriyet Bayramı Arifesi",
+          "note": "13.00’ten itibaren yarım gün tatil"
+        },
+        {
+          "day": "10-29",
+          "title": "Cumhuriyet Bayramı"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "meb",
+        "name": "MEB Belirli Gün ve Haftalar",
+        "url": "https://www.meb.gov.tr/belirli-gun-ve-haftalar-cizelgesi/duyuru/11814/tr"
+      },
+      "kind": "national",
+      "yearly": [
+        {
+          "day": "03-12",
+          "title": "İstiklal Marşı’nın Kabulü ve Mehmet Akif Ersoy’u Anma Günü"
+        },
+        {
+          "day": "03-18",
+          "title": "Şehitler Günü ve Çanakkale Zaferi"
+        },
+        {
+          "day": "11-10",
+          "title": "Atatürk’ü Anma Günü"
+        },
+        {
+          "day": "11-24",
+          "title": "Öğretmenler Günü"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "un",
+        "name": "Birleşmiş Milletler",
+        "url": "https://www.un.org/en/observances/list-days-weeks"
+      },
+      "kind": "world",
+      "yearly": [
+        {
+          "day": "02-11",
+          "title": "Bilimde Kadınlar ve Kız Çocukları Günü"
+        },
+        {
+          "day": "03-08",
+          "title": "Dünya Kadınlar Günü"
+        },
+        {
+          "day": "03-22",
+          "title": "Dünya Su Günü"
+        },
+        {
+          "day": "04-22",
+          "title": "Dünya Günü"
+        },
+        {
+          "day": "06-05",
+          "title": "Dünya Çevre Günü"
+        },
+        {
+          "day": "08-12",
+          "title": "Uluslararası Gençlik Günü"
+        },
+        {
+          "day": "09-21",
+          "title": "Uluslararası Barış Günü"
+        },
+        {
+          "day": "10-01",
+          "title": "Uluslararası Yaşlılar Günü"
+        },
+        {
+          "day": "11-20",
+          "title": "Dünya Çocuk Günü"
+        },
+        {
+          "day": "12-01",
+          "title": "Dünya AIDS Günü"
+        },
+        {
+          "day": "12-03",
+          "title": "Uluslararası Engelliler Günü"
+        },
+        {
+          "day": "12-10",
+          "title": "İnsan Hakları Günü"
+        }
+      ]
+    }
+  ]
+}
