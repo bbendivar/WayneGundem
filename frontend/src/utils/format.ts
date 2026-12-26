@@ -30,7 +30,11 @@ const fullDay = dayFormat({ day: 'numeric', month: 'long', year: 'numeric' })
 const shortDay = dayFormat({ day: 'numeric', month: 'short' })
 const weekday = dayFormat({ weekday: 'long' })
 const shortWeekday = dayFormat({ weekday: 'short' })
+const dayAndWeekday = dayFormat({ day: 'numeric', month: 'long', weekday: 'long' })
 const month = dayFormat({ month: 'long', year: 'numeric' })
+
+/** Türkiye saatine göre "14:05". */
+export const formatTime = (iso: string) => timeFormat.format(new Date(iso))
 
 const parseDay = (day: string) => new Date(`${day}T00:00:00Z`)
 
@@ -50,6 +54,13 @@ export function formatClock(iso: string, now = new Date()) {
   return toIstanbulDay(value) === toIstanbulDay(now)
     ? timeFormat.format(value)
     : shortDateTimeFormat.format(value)
+}
+
+/** "Bugün", "Dün" ya da "24 Aralık Perşembe". */
+export function formatDayName(day: string, now = new Date()) {
+  if (day === toIstanbulDay(now)) return 'Bugün'
+  if (day === toIstanbulDay(new Date(now.getTime() - 24 * 60 * 60_000))) return 'Dün'
+  return dayAndWeekday.format(parseDay(day))
 }
 
 /** Son 24 saat için "3 saat önce", daha eskisi için tarih. */

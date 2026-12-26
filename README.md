@@ -30,7 +30,8 @@ Yönetici izni istemez. Dosyalar `%LOCALAPPDATA%\Programs\GUNDEM` klasörüne ku
 | **Spor** | Futbol, basketbol ve voleybol fikstürü, sonuçlar, yayıncı kanallar, puan durumu, Formula 1 |
 | **Film ve dizi** | Türk televizyonunda haftanın dizileri ve filmler. YouTube bağlantısı yalnızca resmî kanal ya da resmî fragman bilindiğinde çıkar |
 | **YouTube** | Eklediğiniz kanalların son videoları |
-| **Depremler** | AFAD'ın son üç gündeki kayıtları, büyüklüğe göre süzülebilir |
+| **Depremler** | AFAD'ın son üç gündeki kayıtları zaman çizgisinde, büyüklüğe göre süzülebilir |
+| **Astroloji** | Burcunuz için günlük, haftalık ve yıllık yorum, gezegenlerin şu anki yeri. Eğlence içindir |
 | **Takvim, Etkinlikler** | Tatiller, dinî ve özel günler, konferanslar, kültür sanat duyuruları |
 | **Kaydedilenler, Arama** | Sonra oku listesi ve bütün bölümlerde arama |
 

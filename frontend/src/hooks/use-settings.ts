@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import { z } from 'zod'
 import { categorySchema } from '@/types/api'
+import { SIGN_IDS } from '@/utils/signs'
 
 const DEFAULTS = {
   // İngilizce oyun siteleri istenirse Özelleştir'den açılır.
@@ -12,6 +13,7 @@ const DEFAULTS = {
   muted: [],
   team: null,
   place: null,
+  sign: null,
   saved: [],
   wishlist: [],
   alerts: [],
@@ -85,6 +87,8 @@ const settingsSchema = z.object({
   muted: z.array(z.string()).catch(DEFAULTS.muted),
   team: z.string().nullable().catch(DEFAULTS.team),
   place: placeSchema.nullable().catch(DEFAULTS.place),
+  /** Astroloji sayfasında seçilen burç. */
+  sign: z.enum(SIGN_IDS).nullable().catch(DEFAULTS.sign),
   saved: z.array(savedSchema).catch(DEFAULTS.saved),
   wishlist: z.array(wishSchema).catch(DEFAULTS.wishlist),
   alerts: z.array(alertSchema).catch(DEFAULTS.alerts),

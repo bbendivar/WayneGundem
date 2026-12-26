@@ -1,12 +1,13 @@
 import { Activity } from 'lucide-react'
 import { useState } from 'react'
 import { MagnitudeSlider } from '@/components/quakes/magnitude-slider'
-import { QuakeList } from '@/components/quakes/quake-list'
+import { QuakeTimeline } from '@/components/quakes/quake-list'
 import { Block } from '@/components/shared/block'
 import { PageHeader } from '@/components/shared/page-header'
 import { SourceFooter } from '@/components/shared/source-info'
 import { EmptyState, QueryState } from '@/components/shared/states'
 import { useEarthquakes } from '@/hooks/queries'
+import { formatNumber } from '@/utils/format'
 
 export function QuakesPage() {
   const [magnitude, setMagnitude] = useState(2)
@@ -22,16 +23,17 @@ export function QuakesPage() {
       <QueryState query={query}>
         {({ data, sources }) => {
           const items = data.items.filter((quake) => quake.magnitude >= magnitude)
+          const largest = items.reduce((max, { magnitude: value }) => Math.max(max, value), 0)
           return (
-            <Block title={`${items.length} deprem`} icon={Activity} tone="orange">
+            <Block
+              title={`${items.length} deprem`}
+              description={largest > 0 ? `En büyüğü ${formatNumber(largest, 1)}. Yere tıklayınca harita açılır.` : undefined}
+              icon={Activity} tone="orange"
+            >
               {items.length === 0 ? (
                 <EmptyState sources={sources}>Bu büyüklükte deprem yok.</EmptyState>
               ) : (
-                <div className="@container">
-                  <div className="list-columns">
-                    <QuakeList items={items} />
-                  </div>
-                </div>
+                <QuakeTimeline items={items} />
               )}
               <SourceFooter sources={sources} />
             </Block>

@@ -28,7 +28,7 @@ cd frontend; npm ci; cd ..
 powershell -ExecutionPolicy Bypass -File scripts\paketle.ps1    # dist\GUNDEM-Kurulum.exe ve .zip
 ```
 
-Yeni sürüm yayımlamak için `git tag v1.0.2` ve `git push origin v1.0.2` yeterlidir: `.github/workflows/release.yml` testleri çalıştırır, dosyayı derler ve Releases sayfasına koyar. README'deki indirme bağlantısı hep son sürümü verir.
+Yeni sürüm yayımlamak için `git tag v1.1.1` ve `git push origin v1.1.1` yeterlidir: `.github/workflows/release.yml` testleri çalıştırır, dosyayı derler ve Releases sayfasına koyar. README'deki indirme bağlantısı hep son sürümü verir.
 
 Kurulu sürüm ile proje klasöründeki sürüm aynı adresi (5173) kullanır; aynı anda yalnızca biri çalışır.
 

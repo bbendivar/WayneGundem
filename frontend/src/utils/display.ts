@@ -92,13 +92,14 @@ const FIXED = new Set([
   'table',
   'f1',
   'quakes',
+  'astrology',
 ])
 
 export const hasItemViews = (id: string) => !FIXED.has(id)
 /** Haber listelerinde kaynak her haberin altında yazar; ayrı bir kaynak satırı yoktur. */
 export const hasFooter = (id: string) =>
   // Hava durumunda kaynağın görünmesi lisans koşuludur, bu yüzden kapatılamaz.
-  !['latest', 'top', 'trending', 'followed', 'saved', 'weather'].includes(id) && !id.startsWith('news:')
+  !['latest', 'top', 'trending', 'followed', 'saved', 'weather', 'astrology'].includes(id) && !id.startsWith('news:')
 /** Kaç satır gösterileceği seçilebilen bölümler. */
 export const hasCount = (id: string) => hasItemViews(id) || isMatches(id) || id === 'quakes'
 export const isMatches = (id: string) => id === 'matches' || id === 'fixtures'

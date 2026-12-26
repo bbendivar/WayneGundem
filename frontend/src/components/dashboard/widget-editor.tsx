@@ -46,6 +46,7 @@ import { CATEGORY_LABELS } from '@/utils/labels'
 import type { TeamFilter } from '@/utils/teams'
 import { categoryOf, idAfter, isAdded, metaOf, type Widget } from '@/utils/widgets'
 import { TableLeague } from '@/components/sports/league-table'
+import { SignPicker } from '@/components/astrology/sign-picker'
 import { MagnitudeSlider } from '@/components/quakes/magnitude-slider'
 import { EditFeed } from './feed-forms'
 import { LeaguePicker } from './league-picker'
@@ -188,6 +189,7 @@ export function WidgetEditor({ widget, widgets, onChange, onOpen, onAdd, onRemov
       />
       {isFeed && <FeedPlace widget={widget} widgets={widgets} onChange={onChange} />}
       {widget.id === 'weather' && <PlacePicker />}
+      {widget.id === 'astrology' && <SignPicker />}
       {widget.id === 'team' && <TeamPicker />}
       {widget.id === 'followed' && <FollowedWords />}
       {widget.id === 'videos' && <ChannelEditor />}

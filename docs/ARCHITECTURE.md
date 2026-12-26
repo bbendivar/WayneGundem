@@ -34,6 +34,7 @@ Tarayıcı (React) ──► Axum API (/api/v1) ──► services ──► Ttl
 | Kurulum dosyası | `GUNDEM-Kurulum.exe` (`launcher/src/bin/kurulum.rs`) bütün dosyaları içinde taşır, `%LOCALAPPDATA%\Programs\GUNDEM` klasörüne açar. Betik, yanında `gundem-backend.exe` görürse kurulu düzeni kullanır | Ayrı kurulum programı ve yönetici izni gerekmez |
 | Yayımlama | `v*` etiketi GitHub Actions'ta testleri çalıştırır, dosyayı derleyip Releases'a koyar | İndirilen dosya herkese açık koddan üretilir |
 | YouTube bağlantıları | Dizide Wikidata'daki kanal kimliği (IMDb kimliğiyle), filmde TMDB'nin "official" işaretli fragmanı | Ada göre arama resmî olmayan yüklemeye götürebilir; bilinmiyorsa bağlantı yok |
+| Astroloji | Gezegen konumları tarayıcıda `astronomy-engine` ile hesaplanır; metinler `utils/astrology.ts` içindeki ev anlamlarıdır (güneş burcu evleri) | Gazeteler yorumlarının kopyalanmasını yasaklıyor. Hesap, yayımlanmış saatlerle testte karşılaştırılır |
 | Telefondan erişim | Varsayılan kapalı. Kullanıcı açarsa güvenlik duvarı kuralı yalnızca "Özel" ağ ve yerel alt ağ için eklenir; sunucu yalnızca özel ağdayken dışarıyı dinler | Kafe gibi genel ağlarda açılmasın |
 | Kur alarmı | Site açıkken 5 dakikada bir sorulur, sayfa üstünde gösterilir | Kapalıyken bildirim için sunucu ve abonelik gerekir |
 | Bölüme katılan site | Listenin en çok yarısı, site başına 3 haber | Seyrek yazan site de görünsün, bölümü doldurmasın |

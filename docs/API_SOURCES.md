@@ -67,6 +67,8 @@ Liste `backend/src/providers/sports/thesportsdb.rs` içindedir, 30.06.2027'den s
 - **Boxoffice Türkiye:** kullanım şartları yazılı izin olmadan kullanmayı yasaklıyor; anahtarsız vizyon listesi bu yüzden yok.
 - **ESPN:** resmî olmayan uç nokta; uygulamada yok, yalnızca puan tablosunu elle karşılaştırmak için bakıldı.
 - **TheSportsDB puan tablosu:** ücretsiz katman ilk beş sırayı verir; gerisi maçlardan hesaplanır. Basketbol, voleybol ve Şampiyonlar Ligi'nde boş.
+- **Milliyet ve Hürriyet burç yorumları:** ikisi de içeriğin kaynak gösterilerek bile alıntılanmasını yasaklıyor; Milliyet'in akışı açık olsa da metin alınmaz, yalnızca burç sayfalarına bağlantı verilir. Sabah ve Takvim akışlarında yorum metni yok.
+- **Anahtarsız burç API'leri:** bulunanlar İngilizce, yıllık yorum vermiyor ve kullanım şartı belirsiz.
 - **Threads:** robots.txt izinsiz otomatik toplamayı yasaklıyor. Resmî trend API'si, arama sonuçlarında görülen Meta belgelerine göre Türkiye'yi kapsamıyor ve tüketici uygulamalarına kapalı.
 - **trends24.in** (X trendlerini gösteren site): şartları veri kazımayı açıkça yasaklıyor.
 - **Konser ve tiyatro:** Ticketmaster ve etkinlik.io anahtar istiyor; Biletinial ve İKSV'de herkese açık akış bulunamadı; İBB açık verisinde yalnızca istatistik var.

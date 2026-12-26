@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 import { AppLayout } from '@/components/layout/app-layout'
 import { AiPage } from '@/pages/ai-page'
+import { AstrologyPage } from '@/pages/astrology-page'
 import { CalendarPage } from '@/pages/calendar-page'
 import { DashboardPage } from '@/pages/dashboard-page'
 import { DiscoverPage } from '@/pages/discover-page'
@@ -33,6 +34,7 @@ export const routes: RouteObject[] = [
       { path: 'film-dizi', element: <ScreenPage /> },
       { path: 'videolar', element: <VideosPage /> },
       { path: 'depremler', element: <QuakesPage /> },
+      { path: 'astroloji', element: <AstrologyPage /> },
       { path: 'formula-1', element: <Formula1Page /> },
       { path: 'ayarlar', element: <SettingsPage /> },
       { path: 'kesfet', element: <DiscoverPage /> },

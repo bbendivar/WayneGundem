@@ -129,6 +129,37 @@ it('depremleri büyüklüğe göre süzer', async () => {
   expect(screen.getByText('Sındırgı')).toBeInTheDocument()
 })
 
+it('depremler gün gün zaman çizgisinde durur, uzak yer ayrı yazılır', async () => {
+  const items = [
+    quake('1', 2.4, 'Muradiye (Van)'),
+    { ...quake('2', 2.3, 'Ege Denizi - [58.05 km] Datça (Muğla)'), occurred_at: '2026-12-25T08:00:00Z' },
+  ]
+  mockApi({ '/earthquakes': () => ok({ items }) })
+  renderApp('/depremler')
+  expect(await screen.findByRole('link', { name: 'Ege Denizi' })).toBeInTheDocument()
+  expect(screen.getByText(/en yakın yer Datça \(Muğla\), 58 km/)).toBeInTheDocument()
+  expect(screen.getAllByText('1 deprem')).toHaveLength(2)
+})
+
+it('astrolojide burç seçilir, dönem değişir ve seçim hatırlanır', async () => {
+  mockApi({})
+  renderApp('/astroloji')
+  expect(await screen.findByText(/burcunuzu seçin/)).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('radio', { name: /Aslan/ }))
+  expect(screen.getByRole('region', { name: 'Bugün öne çıkan' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('link', { name: 'Haftalık' }))
+  const week = within(await screen.findByRole('region', { name: 'Gün gün hafta' }))
+  expect(week.getByText(/^Bugün/)).toBeInTheDocument()
+  expect(week.getAllByRole('listitem').length).toBeGreaterThanOrEqual(3)
+  expect(screen.getByRole('link', { name: 'Milliyet' })).toHaveAttribute(
+    'href',
+    'https://www.milliyet.com.tr/pembenar/astroloji/aslan-burcu-haftalik-yorum/',
+  )
+  await userEvent.click(screen.getByRole('link', { name: 'Yıllık' }))
+  expect(await screen.findByRole('region', { name: 'Yılın önemli tarihleri' })).toBeInTheDocument()
+  expect(JSON.parse(localStorage.getItem('gundem-ayarlar') ?? '{}').sign).toBe('aslan')
+})
+
 it('film sayfası anahtar yokken sinema listesi uydurmaz', async () => {
   const movie = { id: 'm', title: 'Deneme filmi', url: 'https://tv.example/1', image_url: null, release_date: '2026-10-01', note: null, youtube_url: null }
   mockApi({ '/screen': () => ok({ episodes: [], digital: [movie], cinema: null }) })

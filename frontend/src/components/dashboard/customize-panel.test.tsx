@@ -34,7 +34,7 @@ const leagues = [
 
 // Yalnızca haber bölümleri görünsün; diğer uç noktalar bu testlerin konusu değil.
 beforeEach(() => {
-  const hidden = ['weather', 'followed', 'team', 'happenings', 'wishlist', 'saved', 'rates', 'matches', 'fixtures', 'trending', 'events', 'social', 'ai', 'giveaways', 'deals', 'top', 'table', 'f1', 'quakes', 'videos', 'series', 'movies']
+  const hidden = ['weather', 'followed', 'team', 'happenings', 'wishlist', 'saved', 'rates', 'matches', 'fixtures', 'trending', 'events', 'social', 'ai', 'giveaways', 'deals', 'top', 'table', 'f1', 'quakes', 'astrology', 'videos', 'series', 'movies']
   localStorage.setItem(
     'gundem-anasayfa',
     JSON.stringify([

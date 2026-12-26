@@ -3,6 +3,7 @@ import { SlidersHorizontal } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { LeaderboardTable } from '@/components/ai/leaderboard-table'
 import { NewModelGrid } from '@/components/ai/model-cards'
+import { AstrologyWidget } from '@/components/astrology/astrology-widget'
 import { EventList } from '@/components/calendar/event-list'
 import { GoldBars } from '@/components/economy/gold-bars'
 import { RateChips, RateList, RateListNote } from '@/components/economy/rates'
@@ -241,6 +242,8 @@ function WidgetContent({ widget, data, sources, feeds }: DashboardProps & { widg
       return <Formula1Widget />
     case 'quakes':
       return <QuakesWidget display={display} />
+    case 'astrology':
+      return <AstrologyWidget />
     case 'videos':
       return <Videos display={display} />
     case 'series':
