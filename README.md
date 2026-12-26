@@ -4,11 +4,11 @@ Haberleri, döviz ve altını, maçları, ücretsiz oyunları, hava durumunu, de
 
 ## İndir
 
-### [⬇ GUNDEM-Kurulum.exe](https://github.com/bbendivar/WayneGundem/releases/latest/download/GUNDEM-Kurulum.exe)
+### [⬇ GÜNDEM'i indir (zip)](https://github.com/bbendivar/WayneGundem/releases/latest/download/GUNDEM-Kurulum.zip)
 
-64 bit Windows 10 veya 11 ve internet bağlantısı yeterlidir. [Bütün sürümler](https://github.com/bbendivar/WayneGundem/releases)
+64 bit Windows 10 veya 11 ve internet bağlantısı yeterlidir. Zip istemezseniz [exe dosyasını doğrudan indirebilirsiniz](https://github.com/bbendivar/WayneGundem/releases/latest/download/GUNDEM-Kurulum.exe). [Bütün sürümler](https://github.com/bbendivar/WayneGundem/releases)
 
-1. Dosyayı indirip çift tıklayın.
+1. Zip dosyasını indirip açın, içindeki `GUNDEM-Kurulum.exe` dosyasına çift tıklayın.
 2. Windows **"Bilgisayarınızı korudu"** uyarısı gösterebilir, çünkü dosyanın ücretli bir imza sertifikası yok. Devam etmek isterseniz **Ek bilgi → Yine de çalıştır** deyin. İsterseniz kurulum dosyasını [kaynak koddan kendiniz derleyin](docs/DEVELOPMENT.md#kurulum-dosyasını-derlemek).
 3. Kurulum bitince GÜNDEM tarayıcıda açılır ve masaüstüne **GUNDEM** simgesi gelir.
 
@@ -64,7 +64,7 @@ Yönetici izni istemez. Dosyalar `%LOCALAPPDATA%\Programs\GUNDEM` klasörüne ku
 
 **Telefondan açmak:** `Telefon erişimi.cmd` yönetici izni ister ve bağlı olduğunuz ağı Windows'ta "Özel ağ" yapar. Bunu yalnızca güvendiğiniz ev ağında kullanın: aynı ağdaki cihazlar uygulamayı parolasız açabilir. İnternetten erişilmez, bilgisayarın açık kalması gerekir.
 
-**Güncellemek:** Yeni `GUNDEM-Kurulum.exe` dosyasını indirip çalıştırın. Ayarlarınız ve `.env` dosyanız korunur. Uygulama kendi kendine güncellenmez.
+**Güncellemek:** Yeni zip dosyasını indirip içindeki `GUNDEM-Kurulum.exe` dosyasını çalıştırın. Ayarlarınız ve `.env` dosyanız korunur. Uygulama kendi kendine güncellenmez.
 
 ## İsteğe bağlı anahtarlar
 

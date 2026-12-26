@@ -1,4 +1,4 @@
-﻿# Dağıtılacak tek dosyayı üretir: dist\GUNDEM-Kurulum.exe. Önkoşullar: docs/DEVELOPMENT.md
+﻿# Dağıtılacak dosyaları üretir: dist\GUNDEM-Kurulum.exe ve aynı dosyanın zip'i. Önkoşullar: docs/DEVELOPMENT.md
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $package = "$root\dist\paket"
@@ -32,4 +32,5 @@ Copy-Item "$root\frontend\dist" "$package\web" -Recurse
 $env:GUNDEM_PAKET = $package
 Invoke-Checked { cargo build --release --locked --manifest-path "$root\launcher\Cargo.toml" --target-dir "$root\launcher\target\paket" --features kurulum --bin GUNDEM-Kurulum }
 Copy-Item "$root\launcher\target\paket\release\GUNDEM-Kurulum.exe" "$root\dist"
-Get-Item "$root\dist\GUNDEM-Kurulum.exe" | Select-Object Name, Length
+Compress-Archive "$root\dist\GUNDEM-Kurulum.exe" "$root\dist\GUNDEM-Kurulum.zip" -Force
+Get-Item "$root\dist\GUNDEM-Kurulum.*" | Select-Object Name, Length

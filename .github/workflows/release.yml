@@ -29,8 +29,8 @@ jobs:
       # Etiket yeniden gönderilirse var olan sürümün dosyası yenilenir.
       - run: |
           gh release view $env:GITHUB_REF_NAME *> $null
-          if ($LASTEXITCODE -eq 0) { gh release upload $env:GITHUB_REF_NAME dist/GUNDEM-Kurulum.exe --clobber }
-          else { gh release create $env:GITHUB_REF_NAME dist/GUNDEM-Kurulum.exe --verify-tag --title "GÜNDEM $env:GITHUB_REF_NAME" --generate-notes }
+          if ($LASTEXITCODE -eq 0) { gh release upload $env:GITHUB_REF_NAME dist/GUNDEM-Kurulum.zip dist/GUNDEM-Kurulum.exe --clobber }
+          else { gh release create $env:GITHUB_REF_NAME dist/GUNDEM-Kurulum.zip dist/GUNDEM-Kurulum.exe --verify-tag --title "GÜNDEM $env:GITHUB_REF_NAME" --generate-notes }
           exit $LASTEXITCODE
         shell: pwsh
         env:
