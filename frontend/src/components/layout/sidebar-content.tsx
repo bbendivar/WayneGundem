@@ -1,41 +1,11 @@
 import { cn } from 'cn'
-import {
-  Bookmark,
-  Bot,
-  Calendar,
-  Compass,
-  Cpu,
-  Gamepad2,
-  House,
-  MessagesSquare,
-  Newspaper,
-  Radio,
-  Search,
-  Ticket,
-  TrendingUp,
-  Trophy,
-  type LucideIcon,
-} from 'lucide-react'
+import { Radio, Settings, type LucideIcon } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { IconDisc } from '@/components/shared/icon-disc'
+import { useSettings } from '@/hooks/use-settings'
+import { HOME, PAGES } from '@/utils/pages'
 import type { Tone } from '@/utils/tones'
 import { ThemeSwitch } from './theme-switch'
-
-const LINKS = [
-  { to: '/', label: 'Ana sayfa', icon: House, tone: 'blue' },
-  { to: '/kesfet', label: 'Keşfet', icon: Compass, tone: 'teal' },
-  { to: '/haberler', label: 'Haberler', icon: Newspaper, tone: 'red' },
-  { to: '/sosyal', label: 'Sosyal medya', icon: MessagesSquare, tone: 'pink' },
-  { to: '/yapay-zeka', label: 'Yapay zekâ', icon: Bot, tone: 'violet' },
-  { to: '/oyunlar', label: 'Oyunlar', icon: Gamepad2, tone: 'orange' },
-  { to: '/teknoloji', label: 'Teknoloji', icon: Cpu, tone: 'teal' },
-  { to: '/ekonomi', label: 'Ekonomi', icon: TrendingUp, tone: 'amber' },
-  { to: '/spor', label: 'Spor', icon: Trophy, tone: 'green' },
-  { to: '/takvim', label: 'Takvim', icon: Calendar, tone: 'blue' },
-  { to: '/etkinlikler', label: 'Etkinlikler', icon: Ticket, tone: 'violet' },
-  { to: '/kaydedilenler', label: 'Kaydedilenler', icon: Bookmark, tone: 'blue' },
-  { to: '/arama', label: 'Arama', icon: Search, tone: 'slate' },
-] satisfies { to: string; label: string; icon: LucideIcon; tone: Tone }[]
 
 function SidebarLink({
   to,
@@ -72,14 +42,17 @@ function SidebarLink({
 
 /** Masaüstü kenar çubuğu ile mobil çekmecenin ortak içeriği. */
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const { hiddenPages } = useSettings().settings
+  const pages = PAGES.filter(({ to }) => to === HOME || !hiddenPages.includes(to))
   return (
     <div className="flex min-h-0 flex-1 flex-col justify-between gap-6 overflow-y-auto p-3">
       <nav aria-label="Ana menü" className="space-y-0.5">
-        {LINKS.map((link) => (
+        {pages.map((link) => (
           <SidebarLink key={link.to} {...link} onNavigate={onNavigate} />
         ))}
       </nav>
       <div className="space-y-2">
+        <SidebarLink to="/ayarlar" label="Ayarlar" icon={Settings} tone="slate" onNavigate={onNavigate} />
         <SidebarLink
           to="/kaynaklar"
           label="Kaynak durumu"

@@ -1,0 +1,32 @@
+# Sürüm etiketi (v1.0.0 gibi) gönderilince testleri çalıştırır, kurulum dosyasını derler ve yayımlar.
+name: Sürüm
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: rustup update stable --no-self-update
+      - run: npm ci
+        working-directory: frontend
+      - run: npx vitest run
+        working-directory: frontend
+      - run: cargo test --locked
+        working-directory: backend
+      - run: .\scripts\paketle.ps1
+        shell: powershell
+      - run: gh release create $env:GITHUB_REF_NAME dist/GUNDEM-Kurulum.exe --verify-tag --title "GÜNDEM $env:GITHUB_REF_NAME" --generate-notes
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,30 +1,34 @@
-import { keepPreviousData, useInfiniteQuery, useQueries, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import * as api from '@/services/api'
 import type { HiddenFilters, NewsFilters, SearchFilters } from '@/services/api'
 import type { Category, Kind } from '@/types/api'
 import { useSettings } from './use-settings'
 
 /** Kapatılan yayıncılar ve gizlenen kelimeler. */
-function useHidden(): HiddenFilters {
-  const { hiddenSources, muted } = useSettings().settings
+/** Kapatılan kategoriler yalnızca karışık listelerden kalkar; kendi sayfası istenince yine görünür. */
+function useHidden({ isMixed = true } = {}): HiddenFilters {
+  const { hiddenSources, hiddenCategories, muted } = useSettings().settings
   const join = (values: string[]) => [...values].sort().join(',') || undefined
-  return { exclude: join(hiddenSources), mute: join(muted) }
+  return { exclude: join([...hiddenSources, ...(isMixed ? hiddenCategories.map((id) => `${id}:*`) : [])]), mute: join(muted) }
 }
 
+const useGrouping = () => (useSettings().settings.groupNews ? 'true' : undefined)
+
 export function useDashboard() {
-  const hidden = useHidden()
+  const filters = { ...useHidden(), group: useGrouping() }
   return useQuery({
-    queryKey: ['dashboard', hidden],
-    queryFn: ({ signal }) => api.getDashboard(hidden, signal),
+    queryKey: ['dashboard', filters],
+    queryFn: ({ signal }) => api.getDashboard(filters, signal),
     // Kaynak açılıp kapatılırken sayfa boşalmasın.
     placeholderData: keepPreviousData,
   })
 }
 
 export function useNews(path: '/news' | '/technology', requested: NewsFilters) {
-  const { exclude, mute } = useHidden()
+  const { exclude, mute } = useHidden({ isMixed: path === '/news' && !requested.category })
   // Belli bir kaynak istendiyse o kaynak kapalı olsa da gösterilir.
-  const filters = { ...requested, mute, exclude: requested.source ? undefined : exclude }
+  const group = useGrouping()
+  const filters = { ...requested, mute, group, exclude: requested.source ? undefined : exclude }
   return useInfiniteQuery({
     queryKey: ['news', path, filters],
     queryFn: ({ pageParam, signal }) => api.getNews(path, filters, pageParam, signal),
@@ -47,11 +51,12 @@ export function useSourceNews(source: string) {
 
 /** Kelimelerden en az biri geçen en yeni haberler. */
 export function useWordNews(words: string[], category?: Category) {
-  const hidden = useHidden()
+  const hidden = useHidden({ isMixed: !category })
   const any = words.join(',')
+  const group = useGrouping()
   return useQuery({
-    queryKey: ['news', 'words', any, category, hidden],
-    queryFn: ({ signal }) => api.getNews('/news', { any, category, ...hidden }, 0, signal),
+    queryKey: ['news', 'words', any, category, hidden, group],
+    queryFn: ({ signal }) => api.getNews('/news', { any, category, group, ...hidden }, 0, signal),
     enabled: words.length > 0,
     placeholderData: keepPreviousData,
   })
@@ -81,15 +86,27 @@ export function useFeeds(urls: string[]) {
 }
 
 export function useGames() {
-  const hidden = useHidden()
+  const hidden = useHidden({ isMixed: false })
   return useQuery({
     queryKey: ['games', 'overview', hidden],
     queryFn: ({ signal }) => api.getGames(hidden, signal),
   })
 }
 
-export const useFreeGames = () =>
-  useQuery({ queryKey: ['games', 'free'], queryFn: ({ signal }) => api.getFreeGames(signal) })
+/** Bildirimler için sayfa arka plandayken de yenilenen sorgular. */
+export type Polling = { enabled?: boolean; pollMs?: number }
+const polling = ({ enabled = true, pollMs }: Polling) => ({
+  enabled,
+  refetchInterval: pollMs ?? (false as const),
+  refetchIntervalInBackground: pollMs !== undefined,
+})
+
+export const useFreeGames = (options: Polling = {}) =>
+  useQuery({
+    queryKey: ['games', 'free'],
+    queryFn: ({ signal }) => api.getFreeGames(signal),
+    ...polling(options),
+  })
 
 export const useUpcomingGames = () =>
   useQuery({
@@ -114,7 +131,7 @@ export const useCalendar = (kind: Kind | undefined) =>
   })
 
 export function useSearch(requested: SearchFilters, enabled: boolean) {
-  const { exclude } = useHidden()
+  const { exclude } = useHidden({ isMixed: !requested.category })
   // Bilerek aranan kelime, gizlenenler arasında olsa da bulunur.
   const filters = { ...requested, exclude: requested.source ? undefined : exclude }
   return useQuery({
@@ -128,16 +145,15 @@ export const useSocial = () =>
   useQuery({ queryKey: ['social'], queryFn: ({ signal }) => api.getSocial(signal) })
 
 export function useAi() {
-  const hidden = useHidden()
+  const hidden = useHidden({ isMixed: false })
   return useQuery({ queryKey: ['ai', hidden], queryFn: ({ signal }) => api.getAi(hidden, signal) })
 }
 
-export const useEconomy = ({ enabled = true, refetchInterval = false as number | false } = {}) =>
+export const useEconomy = (options: Polling = {}) =>
   useQuery({
     queryKey: ['economy'],
     queryFn: ({ signal }) => api.getEconomy(signal),
-    enabled,
-    refetchInterval,
+    ...polling(options),
   })
 
 export const useHistory = (code: string, days: number) =>
@@ -171,10 +187,12 @@ export const usePlaces = (q: string) =>
 export const useHappenings = () =>
   useQuery({ queryKey: ['events'], queryFn: ({ signal }) => api.getHappenings(signal) })
 
-export const useSports = () =>
+export const useSports = ({ enabled = true, inBackground = false } = {}) =>
   useQuery({
     queryKey: ['sports'],
     queryFn: ({ signal }) => api.getSports(signal),
+    enabled,
+    refetchIntervalInBackground: inBackground,
     // Sunucu ligleri sırayla doldururken liste tamamlanana kadar sık, sonra skorlar için dakikada bir sorulur.
     refetchInterval: ({ state }) => (state.data?.data.pending ? 5_000 : 60_000),
   })
@@ -185,3 +203,32 @@ export const useProviders = () =>
     queryFn: ({ signal }) => api.getProviders(signal),
     staleTime: 30_000,
   })
+
+export const useFormula1 = () =>
+  useQuery({ queryKey: ['f1'], queryFn: ({ signal }) => api.getFormula1(signal) })
+
+export const useEarthquakes = (options: Polling = {}) =>
+  useQuery({
+    queryKey: ['earthquakes'],
+    queryFn: ({ signal }) => api.getEarthquakes(signal),
+    ...polling(options),
+  })
+
+export const useScreen = () =>
+  useQuery({ queryKey: ['screen'], queryFn: ({ signal }) => api.getScreen(signal) })
+
+export const useNetwork = () =>
+  useQuery({ queryKey: ['network'], queryFn: ({ signal }) => api.getNetwork(signal) })
+
+const SUMMARY_KEY = ['summary']
+export const useSummary = () =>
+  useQuery({ queryKey: SUMMARY_KEY, queryFn: ({ signal }) => api.getSummary(signal) })
+
+export function useWriteSummary() {
+  const hidden = useHidden()
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.writeSummary(hidden),
+    onSuccess: (result) => queryClient.setQueryData(SUMMARY_KEY, result),
+  })
+}

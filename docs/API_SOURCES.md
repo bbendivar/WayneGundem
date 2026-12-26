@@ -1,6 +1,6 @@
 # Veri kaynakları
 
-Son canlı kontrol: 26.12.2026. X dışında hiçbiri API anahtarı istemiyor.
+Son canlı kontrol: 26.12.2026. X, TMDB ve Claude dışında hiçbiri API anahtarı istemiyor; bu üçü isteğe bağlıdır.
 
 | Kaynak | Kullanım | Koşul ve sınırlar |
 |---|---|---|
@@ -34,6 +34,14 @@ Son canlı kontrol: 26.12.2026. X dışında hiçbiri API anahtarı istemiyor.
 | İzmir Büyükşehir Belediyesi açık verisi | İzmir kültür sanat etkinlikleri | Sunucusu sık sık 8 sn sınırını aşıyor; denemede tek kayıt vardı |
 | Kültür AŞ (kultur.istanbul) RSS | İstanbul kültür sanat duyuruları | Etkinlik tarihi vermez, duyuru olarak gösterilir. Şartlar incelenmedi |
 | TheSportsDB | Fikstür ve sonuçlar | Ortak ücretsiz anahtar `123`; belgede dakikada 30 istek. **Ölçümde ~10 istekten sonra ~2 dk engelledi**, bu yüzden istekler 7 sn arayla gider. `eventsround.php` belgede görülmedi, çalışıyor. Kullanım şartları sayfası incelenmedi |
+| Jolpica F1 | Formula 1 takvimi, sonuçlar, sıralama | Anahtarsız; saatte 500 istek. 2027 takvimi 26.12.2026'da boştu |
+| AFAD | Son depremler | Anahtarsız resmî uç nokta; sayfada kullanım şartı bulunamadı. İlk değerler sonradan düzeltilebilir |
+| TVmaze | Türk televizyonundaki diziler | **CC BY-SA: atıf ve bağlantı zorunlu**; 10 saniyede en az 20 istek hakkı |
+| iTunes (Apple) RSS | Türkiye mağazasında en çok satan filmler | Dijital satış listesidir, vizyon listesi değildir. Şartlar incelenmedi |
+| TMDB | Türkiye'de vizyondaki filmler | **İsteğe bağlı**, kişisel kullanımda ücretsiz `TMDB_READ_TOKEN`; uyarı metni zorunlu (sayfada yazıyor). Anahtarla canlı denenmedi |
+| Wikidata | Dizilerin resmî YouTube kanalı | CC0, anahtarsız. 26.12.2026'da o haftanın 11 dizisinden 3'ünde kanal yazıyordu (Uzak Şehir, Daha 17, Anne Yarısı); ötekilerde bağlantı gösterilmez. Filmlerde yalnızca YouTube kiralama sayfaları çıktığı için kullanılmıyor |
+| Claude (Anthropic) | Günün özeti | **İsteğe bağlı, ücretli** `ANTHROPIC_API_KEY`; Opus 5.6 milyon girdi/çıktı belirteci 4/20 $. Haber başlıkları Anthropic'e gider, 30 gün saklanır. Anahtarla canlı denenmedi |
+| YouTube kanal akışları | Seçilen kanalların videoları | Kanalın herkese açık RSS akışı, `/feed` ile okunur |
 | MEB, BM | Millî günler ve dünya günleri | `backend/data/calendar.json` |
 
 Uygulama herkese açılmadan veya ticari kullanılmadan önce bütün haber kaynaklarının şartları yeniden incelenmelidir.
@@ -56,6 +64,9 @@ Liste `backend/src/providers/sports/thesportsdb.rs` içindedir, 30.06.2027'den s
 - **Maç bazında kanal:** TRT yayın akışının şartları kopyalamayı yasaklıyor. Spor Ekranı veri kullanımı için izin ya da API yayımlamıyor; yalnızca bağlantı veriliyor. TheSportsDB'nin kanal ucu Süper Lig'de boş, Premier League'de yalnızca Yeni Zelanda kanallarını döndü.
 - **Sultanlar Ligi:** TheSportsDB'nin Türkiye lig listesinde yok.
 
+- **Boxoffice Türkiye:** kullanım şartları yazılı izin olmadan kullanmayı yasaklıyor; anahtarsız vizyon listesi bu yüzden yok.
+- **ESPN:** resmî olmayan uç nokta; uygulamada yok, yalnızca puan tablosunu elle karşılaştırmak için bakıldı.
+- **TheSportsDB puan tablosu:** ücretsiz katman ilk beş sırayı verir; gerisi maçlardan hesaplanır. Basketbol, voleybol ve Şampiyonlar Ligi'nde boş.
 - **Threads:** robots.txt izinsiz otomatik toplamayı yasaklıyor. Resmî trend API'si, arama sonuçlarında görülen Meta belgelerine göre Türkiye'yi kapsamıyor ve tüketici uygulamalarına kapalı.
 - **trends24.in** (X trendlerini gösteren site): şartları veri kazımayı açıkça yasaklıyor.
 - **Konser ve tiyatro:** Ticketmaster ve etkinlik.io anahtar istiyor; Biletinial ve İKSV'de herkese açık akış bulunamadı; İBB açık verisinde yalnızca istatistik var.
@@ -65,6 +76,3 @@ Liste `backend/src/providers/sports/thesportsdb.rs` içindedir, 30.06.2027'den s
 
 The Hacker News akışı FeedBurner üzerinden gelir. Geliştirme ağında bu adresin TLS bağlantısı zaman zaman bozuluyor (OpenSSL ve rustls ile de görüldü), sonra kendiliğinden düzeliyor. Kesin nedeni bulunmadı. O sırada kaynak "ulaşılamıyor" görünür, diğerleri etkilenmez. Google Trends'te de aynı türden kopma görüldü; bağlantı hataları bu yüzden kısa aralıkla en çok iki kez daha denenir.
 
-## Phase 4 adayları
-
-Jolpica F1 (saatte 500 istek) yanıt verdi. TheSportsDB tenis için boş döndü.

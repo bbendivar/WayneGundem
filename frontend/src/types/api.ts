@@ -60,6 +60,8 @@ export const newsItemSchema = z.object({
   language: z.enum(['tr', 'en']),
   published_at: dateTime.nullable(),
   source: sourceRefSchema,
+  /** Aynı olayı anlatan öteki yayıncılar. */
+  related: z.array(z.object({ title: z.string(), url: z.string(), source: sourceRefSchema })),
 })
 
 const storeItem = {
@@ -126,6 +128,8 @@ export const topicTrendSchema = z.object({
 
 export const dashboardSchema = z.object({
   latest: z.array(newsItemSchema),
+  /** Son 24 saatte en çok yayıncının yazdığı olaylar. */
+  top_stories: z.array(newsItemSchema),
   sections: z.array(z.object({ category: categorySchema, items: z.array(newsItemSchema) })),
   giveaways: z.array(giveawaySchema),
   deals: z.array(gameDealSchema),
@@ -242,6 +246,17 @@ export const matchSchema = z.object({
   away_score: z.number().nullable(),
   venue: z.string().nullable(),
 })
+const tableRowSchema = z.object({
+  rank: z.number(),
+  team: teamSchema,
+  played: z.number(),
+  won: z.number(),
+  drawn: z.number(),
+  lost: z.number(),
+  goals_for: z.number(),
+  goals_against: z.number(),
+  points: z.number(),
+})
 export const sportSchema = z.enum(['football', 'basketball', 'volleyball'])
 export const sportsSchema = z.object({
   pending: z.boolean(),
@@ -254,9 +269,114 @@ export const sportsSchema = z.object({
       broadcasters: z.array(z.string()),
       upcoming: z.array(matchSchema),
       results: z.array(matchSchema),
+      table: z
+        .object({
+          /** `false`: yalnızca ilk beş sıra. */
+          is_complete: z.boolean(),
+          rows: z.array(tableRowSchema),
+        })
+        .nullable(),
     }),
   ),
 })
+
+const raceSchema = z.object({
+  round: z.number(),
+  name: z.string(),
+  circuit: z.string(),
+  city: z.string(),
+  country: z.string(),
+  url: z.string().nullable(),
+  date,
+  /** Saat açıklanmadıysa `null`. */
+  starts_at: dateTime.nullable(),
+  qualifying_at: dateTime.nullable(),
+  sprint_at: dateTime.nullable(),
+})
+export const formula1Schema = z.object({
+  season: z.number(),
+  races: z.array(raceSchema),
+  next_season: z.object({ season: z.number(), races: z.array(raceSchema) }).nullable(),
+  last_race: z
+    .object({
+      name: z.string(),
+      date,
+      results: z.array(
+        z.object({
+          position: z.number(),
+          driver: z.string(),
+          team: z.string(),
+          outcome: z.string(),
+          points: z.number(),
+        }),
+      ),
+    })
+    .nullable(),
+  drivers: z.array(
+    z.object({
+      position: z.number(),
+      driver: z.string(),
+      team: z.string().nullable(),
+      points: z.number(),
+      wins: z.number(),
+    }),
+  ),
+  teams: z.array(
+    z.object({ position: z.number(), team: z.string(), points: z.number(), wins: z.number() }),
+  ),
+})
+
+const earthquakeSchema = z.object({
+  id: z.string(),
+  place: z.string(),
+  magnitude: z.number(),
+  depth_km: z.number(),
+  latitude: z.number(),
+  longitude: z.number(),
+  occurred_at: dateTime,
+})
+export const earthquakesSchema = z.object({ items: z.array(earthquakeSchema) })
+
+const episodeSchema = z.object({
+  id: z.string(),
+  show: z.string(),
+  title: z.string().nullable(),
+  season: z.number().nullable(),
+  number: z.number().nullable(),
+  airs_at: dateTime,
+  channel: z.string().nullable(),
+  url: z.string(),
+  image_url: z.string().nullable(),
+  /** Dizinin kendi resmî kanalı. */
+  youtube_url: z.string().nullable(),
+})
+const movieSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  url: z.string(),
+  image_url: z.string().nullable(),
+  release_date: date.nullable(),
+  note: z.string().nullable(),
+  /** Resmî fragman. */
+  youtube_url: z.string().nullable(),
+})
+export const screenSchema = z.object({
+  episodes: z.array(episodeSchema),
+  digital: z.array(movieSchema),
+  /** TMDB anahtarı yoksa `null`. */
+  cinema: z.array(movieSchema).nullable(),
+})
+
+export const summarySchema = z.object({
+  configured: z.boolean(),
+  model: z.string(),
+  daily_limit: z.number(),
+  remaining_today: z.number(),
+  summary: z
+    .object({ lines: z.array(z.string()), created_at: dateTime, news_count: z.number() })
+    .nullable(),
+})
+export const networkSchema = z.object({ phone_url: z.string().nullable() })
 
 export const historySchema = z.object({ items: z.array(z.object({ date, value: z.number() })) })
 export const priceListSchema = z.object({ items: z.array(gamePriceSchema) })
@@ -422,3 +542,10 @@ export type Match = z.infer<typeof matchSchema>
 export type Dashboard = z.infer<typeof dashboardSchema>
 export type SearchResults = z.infer<typeof searchSchema>
 export type Provider = z.infer<typeof providersSchema>['providers'][number]
+export type TableRow = NonNullable<League['table']>['rows'][number]
+export type Formula1 = z.infer<typeof formula1Schema>
+export type Race = z.infer<typeof raceSchema>
+export type Earthquake = z.infer<typeof earthquakeSchema>
+export type Screen = z.infer<typeof screenSchema>
+export type Episode = z.infer<typeof episodeSchema>
+export type Movie = z.infer<typeof movieSchema>

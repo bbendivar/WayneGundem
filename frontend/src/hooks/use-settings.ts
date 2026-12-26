@@ -1,9 +1,12 @@
 import { createContext, useContext } from 'react'
 import { z } from 'zod'
+import { categorySchema } from '@/types/api'
 
 const DEFAULTS = {
   // İngilizce oyun siteleri istenirse Özelleştir'den açılır.
   hiddenSources: ['pcgamer', 'rps', 'eurogamer'],
+  hiddenPages: [],
+  hiddenCategories: [],
   rates: ['XAU'],
   followed: [],
   muted: [],
@@ -12,6 +15,17 @@ const DEFAULTS = {
   saved: [],
   wishlist: [],
   alerts: [],
+  groupNews: true,
+  channels: [],
+  notify: {
+    enabled: false,
+    match: true,
+    minutes: 30,
+    rates: true,
+    giveaways: true,
+    quakes: false,
+    quakeMagnitude: 4.5,
+  },
 }
 
 const placeSchema = z.object({
@@ -43,10 +57,27 @@ const alertSchema = z.object({
   value: z.number().positive(),
 })
 
+const channelSchema = z.object({ url: z.string().regex(/^https:/), title: z.string() })
+const notifySchema = z.object({
+  enabled: z.boolean(),
+  /** Seçili takımın maçı. */
+  match: z.boolean(),
+  /** Maçtan kaç dakika önce. */
+  minutes: z.number().int().min(5).max(180),
+  rates: z.boolean(),
+  giveaways: z.boolean(),
+  quakes: z.boolean(),
+  quakeMagnitude: z.number().min(2).max(9),
+})
+
 /** Alanlardan biri bozuksa yalnızca o alan varsayılana döner. */
 const settingsSchema = z.object({
   /** Kapatılan yayıncılar: `sports:aa` tek kategoride, `aa` her yerde. */
   hiddenSources: z.array(z.string()).catch(DEFAULTS.hiddenSources),
+  /** Sol menüden kaldırılan sayfaların adresleri. */
+  hiddenPages: z.array(z.string()).catch(DEFAULTS.hiddenPages),
+  /** Bütünüyle kapatılan haber kategorileri. */
+  hiddenCategories: z.array(categorySchema).catch(DEFAULTS.hiddenCategories),
   /** Ana sayfadaki döviz ve altın bölümünde görünenler. */
   rates: z.array(z.string()).catch(DEFAULTS.rates),
   /** Takip edilen ve haberleri gizlenen kelimeler. */
@@ -57,13 +88,25 @@ const settingsSchema = z.object({
   saved: z.array(savedSchema).catch(DEFAULTS.saved),
   wishlist: z.array(wishSchema).catch(DEFAULTS.wishlist),
   alerts: z.array(alertSchema).catch(DEFAULTS.alerts),
+  /** Aynı olayı anlatan haberler tek satırda. */
+  groupNews: z.boolean().catch(DEFAULTS.groupNews),
+  /** Takip edilen YouTube kanallarının akışları. */
+  channels: z.array(channelSchema).catch(DEFAULTS.channels),
+  notify: notifySchema.catch(DEFAULTS.notify),
 })
 export type Settings = z.infer<typeof settingsSchema>
 export type SavedItem = z.infer<typeof savedSchema>
 export type Wish = z.infer<typeof wishSchema>
+export type Channel = z.infer<typeof channelSchema>
+export type NotifySettings = z.infer<typeof notifySchema>
 export type RateAlert = z.infer<typeof alertSchema>
 
-export const SETTINGS_KEY = 'gundem-tercihler'
+export const SETTINGS_KEY = 'gundem-ayarlar'
+/**
+ * Önceki sürümün kaydı; yalnızca yeni kayıt yokken okunur, hiç yazılmaz. O sürümle açık kalan
+ * sekmeler bu anahtarı sürekli geri yazdığı için ayarlar yeni anahtara taşındı.
+ */
+export const OLD_SETTINGS_KEY = 'gundem-tercihler'
 
 export function parseSettings(raw: string | null): Settings {
   try {

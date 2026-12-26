@@ -63,6 +63,24 @@ fn partial_upstream() -> Router {
                     let game = include_str!("fixtures/cheapshark_game.json");
                     format!("{{\"612\":{game}}}").into_response()
                 }
+                "ergast/f1/current/last/results.json" => {
+                    include_bytes!("fixtures/f1_results.json").into_response()
+                }
+                "ergast/f1/current/driverstandings.json" => {
+                    include_bytes!("fixtures/f1_drivers.json").into_response()
+                }
+                "ergast/f1/current/constructorstandings.json" => {
+                    include_bytes!("fixtures/f1_teams.json").into_response()
+                }
+                path if path.starts_with("ergast/f1/") => {
+                    include_bytes!("fixtures/f1_races.json").into_response()
+                }
+                "apiv2/event/filter" => include_bytes!("fixtures/afad.json").into_response(),
+                "schedule" => include_bytes!("fixtures/tvmaze.json").into_response(),
+                "sparql" => {
+                    r#"{"results":{"bindings":[{"imdb":{"value":"tt34063491"},"channel":{"value":"UCBmIU28lqzGn_7ehXaJuzhA"}}]}}"#
+                        .into_response()
+                }
                 path if path.ends_with("/java.json") => {
                     r#"[{"name":"Gelecek","url":"https://a.example","startDate":"2090-04-17","online":true},{"name":"Geçmiş","url":"https://a.example","startDate":"2020-04-17","online":true}]"#
                         .into_response()
@@ -99,7 +117,22 @@ fn api(base: &str, feed_ids: &[(&str, &str)]) -> Router {
         geocoding: base.into(),
         confs_tech: base.into(),
         izmir: base.into(),
+        jolpica: base.into(),
+        afad: base.into(),
+        tvmaze: base.into(),
+        itunes: base.into(),
+        tmdb: base.into(),
+        wikidata: base.into(),
     };
+    let config = Config {
+        sports_interval: std::time::Duration::ZERO,
+        allow_private_feeds: true,
+        ..Config::default()
+    };
+    api_with(config, endpoints, base, feed_ids)
+}
+
+fn api_with(config: Config, endpoints: Endpoints, base: &str, feed_ids: &[(&str, &str)]) -> Router {
     let feeds = feeds()
         .into_iter()
         .filter_map(|mut feed| {
@@ -108,11 +141,6 @@ fn api(base: &str, feed_ids: &[(&str, &str)]) -> Router {
             Some(feed)
         })
         .collect();
-    let config = Config {
-        sports_interval: std::time::Duration::ZERO,
-        allow_private_feeds: true,
-        ..Config::default()
-    };
     let state = Arc::new(App::new(&config, endpoints, feeds).unwrap());
     app::router(&config, state).unwrap()
 }
@@ -232,6 +260,10 @@ async fn publisher_can_be_excluded_from_one_category() {
     assert_eq!(publishers_in(&body, "world"), ["aa", "dw"]);
     let (_, body) = call(&api, "/news?limit=100&exclude=world:aa").await;
     assert_eq!(publishers_in(&body, "world"), ["dw"]);
+    assert_eq!(publishers_in(&body, "turkey"), ["aa"]);
+    // Kategori bütünüyle kapatılınca öbürleri etkilenmez.
+    let (_, body) = call(&api, "/news?limit=100&exclude=world:*").await;
+    assert!(publishers_in(&body, "world").is_empty());
     assert_eq!(publishers_in(&body, "turkey"), ["aa"]);
     let (_, body) = call(&api, "/news?limit=100&exclude=world:dw").await;
     let sources = body["meta"]["sources"].as_array().unwrap();
@@ -486,7 +518,7 @@ async fn cors_allows_only_the_frontend() {
     let base = serve(partial_upstream()).await;
     let api = api(&base, &[]);
     for (origin, allowed) in [
-        ("http://127.0.0.1:5173", true),
+        ("http://127.0.0.1:5174", true),
         ("https://kotu.example", false),
     ] {
         let request = Request::get("/api/v1/health")
@@ -497,4 +529,103 @@ async fn cors_allows_only_the_frontend() {
         let header = response.headers().get(header::ACCESS_CONTROL_ALLOW_ORIGIN);
         assert_eq!(header.is_some(), allowed, "{origin}");
     }
+}
+
+#[tokio::test]
+async fn formula1_earthquakes_and_screen() {
+    let base = serve(partial_upstream()).await;
+    let api = api(&base, &[]);
+
+    let (status, body) = call(&api, "/sports/f1").await;
+    assert_eq!(status, StatusCode::OK);
+    let data = &body["data"];
+    assert_eq!(data["races"][0]["city"], "Melbourne");
+    assert_eq!(data["last_race"]["results"][0]["driver"], "Max Verstappen");
+    assert_eq!(data["drivers"][0]["points"], 442.0);
+    assert_eq!(data["teams"][0]["team"], "Mercedes");
+
+    let (_, body) = call(&api, "/earthquakes").await;
+    assert_eq!(body["data"]["items"][0]["magnitude"], 2.3);
+
+    // Film mağazası kapalıyken dizi akışı görünür; TMDB anahtarsız çağrılmaz.
+    let (status, body) = call(&api, "/screen").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["data"]["episodes"][0]["show"], "Uzak Şehir");
+    assert_eq!(
+        body["data"]["episodes"][0]["youtube_url"],
+        "https://www.youtube.com/channel/UCBmIU28lqzGn_7ehXaJuzhA"
+    );
+    assert!(body["data"]["cinema"].is_null());
+    assert_eq!(source(&body, "itunes")["status"], "error");
+    let sources = body["meta"]["sources"].as_array().unwrap();
+    assert!(sources.iter().all(|s| s["id"] != "tmdb"));
+}
+
+#[tokio::test]
+async fn news_is_grouped_only_on_request() {
+    let base = serve(partial_upstream()).await;
+    let api = api(&base, &[("aa-turkey", "aa"), ("dw", "dw"), ("bbc", "dw")]);
+    let (_, plain) = call(&api, "/news?limit=100").await;
+    let (_, grouped) = call(&api, "/news?limit=100&group=true").await;
+    let total = |body: &Value| body["data"]["total"].as_u64().unwrap();
+    assert!(total(&grouped) <= total(&plain));
+    let items = plain["data"]["items"].as_array().unwrap();
+    assert!(
+        items
+            .iter()
+            .all(|i| i["related"].as_array().unwrap().is_empty())
+    );
+}
+
+#[tokio::test]
+async fn summary_needs_a_key_and_a_json_body() {
+    let base = serve(partial_upstream()).await;
+    let api = api(&base, &[("dw", "dw")]);
+    let (status, body) = call(&api, "/summary").await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["data"]["configured"], false);
+    for (content_type, expected) in [
+        ("application/json", StatusCode::CONFLICT),
+        ("text/plain", StatusCode::BAD_REQUEST),
+    ] {
+        let request = Request::post("/api/v1/summary")
+            .header(header::CONTENT_TYPE, content_type)
+            .body(Body::from("{}"))
+            .unwrap();
+        let response = api.clone().oneshot(request).await.unwrap();
+        assert_eq!(response.status(), expected, "{content_type}");
+    }
+}
+
+#[tokio::test]
+async fn serves_the_built_frontend_next_to_the_api() {
+    let dir = std::env::temp_dir().join(format!("gundem-web-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("index.html"), "<title>GÜNDEM</title>").unwrap();
+    std::fs::write(dir.join("icon.svg"), "<svg/>").unwrap();
+    let config = Config {
+        web_dir: Some(dir.clone()),
+        ..Config::default()
+    };
+    let api = api_with(config, Endpoints::default(), "", &[]);
+    for (path, expected) in [
+        ("/", "<title>GÜNDEM</title>"),
+        ("/haberler", "<title>GÜNDEM</title>"),
+        ("/icon.svg", "<svg/>"),
+    ] {
+        let request = Request::get(path).body(Body::empty()).unwrap();
+        let response = api.clone().oneshot(request).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK, "{path}");
+        assert_eq!(response.headers()[header::CACHE_CONTROL], "no-cache");
+        let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        assert_eq!(bytes, expected.as_bytes(), "{path}");
+    }
+    let (status, body) = call(&api, "/yok").await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    assert_eq!(body["error"]["code"], "not_found");
+    let (_, body) = call(&api, "/network").await;
+    assert!(body["data"]["phone_url"].is_null());
+    std::fs::remove_dir_all(dir).unwrap();
 }

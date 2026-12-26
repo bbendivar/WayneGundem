@@ -11,7 +11,7 @@ export const styleSchema = z
     width: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional().catch(undefined),
     view: z.enum(['list', 'cards', 'slider']).optional().catch(undefined),
     images: z.boolean().optional().catch(undefined),
-    shape: z.enum(['wide', 'square', 'circle']).optional().catch(undefined),
+    shape: z.enum(['wide', 'square', 'circle', 'poster']).optional().catch(undefined),
     /** Başlık satırı. */
     header: z.boolean().optional().catch(undefined),
     /** Alttaki kaynak ve açıklama satırı. */
@@ -27,6 +27,10 @@ export const styleSchema = z
     channels: z.boolean().optional().catch(undefined),
     /** Maçlar bölümünde son sonuçlar. */
     results: z.boolean().optional().catch(undefined),
+    /** Puan durumu gösterilen lig. */
+    league: z.string().optional().catch(undefined),
+    /** Listelenen en küçük deprem. */
+    magnitude: z.number().min(2).max(6).optional().catch(undefined),
     count: z.number().int().min(1).max(MAX_FIXTURES).optional().catch(undefined),
   })
   .optional()
@@ -50,6 +54,8 @@ const BASE: Display = {
   hiddenLeagues: [],
   channels: true,
   results: true,
+  league: '4339',
+  magnitude: 3,
   count: 5,
 }
 const DEFAULTS: Record<string, Partial<Display>> = {
@@ -60,6 +66,9 @@ const DEFAULTS: Record<string, Partial<Display>> = {
   fixtures: { count: 8 },
   giveaways: { width: 3, view: 'cards', count: 6 },
   deals: { width: 3, view: 'cards', count: 6 },
+  videos: { width: 3, view: 'slider', count: 8 },
+  series: { width: 3, view: 'slider', shape: 'poster', count: 8 },
+  movies: { width: 3, view: 'slider', shape: 'poster', count: 10 },
 }
 
 export const defaultDisplay = (id: string): Display => ({ ...BASE, ...DEFAULTS[id] })
@@ -80,12 +89,17 @@ const FIXED = new Set([
   'weather',
   'happenings',
   'wishlist',
+  'table',
+  'f1',
+  'quakes',
 ])
 
 export const hasItemViews = (id: string) => !FIXED.has(id)
 /** Haber listelerinde kaynak her haberin altında yazar; ayrı bir kaynak satırı yoktur. */
 export const hasFooter = (id: string) =>
   // Hava durumunda kaynağın görünmesi lisans koşuludur, bu yüzden kapatılamaz.
-  !['latest', 'trending', 'followed', 'saved', 'weather'].includes(id) && !id.startsWith('news:')
+  !['latest', 'top', 'trending', 'followed', 'saved', 'weather'].includes(id) && !id.startsWith('news:')
+/** Kaç satır gösterileceği seçilebilen bölümler. */
+export const hasCount = (id: string) => hasItemViews(id) || isMatches(id) || id === 'quakes'
 export const isMatches = (id: string) => id === 'matches' || id === 'fixtures'
 export const hasImages = (id: string) => hasItemViews(id) || isMatches(id)

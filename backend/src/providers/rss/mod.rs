@@ -153,6 +153,7 @@ fn convert(feed: &Feed, entry: Entry, now: DateTime<Utc>) -> Option<NewsItem> {
         language: feed.language,
         published_at: item.published_at,
         source: feed.publisher.source(),
+        related: vec![],
     })
 }
 

@@ -277,6 +277,7 @@ mod tests {
                 name: source.into(),
                 url: String::new(),
             },
+            related: vec![],
         }
     }
 

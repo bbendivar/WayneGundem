@@ -62,7 +62,7 @@ describe('haber filtreleri', () => {
     const router = renderApp('/haberler?category=world&from=2026-12-01')
     await screen.findByText('Deneme haberi')
     expect(api.last('/news')?.search).toBe(
-      '?category=world&from=2026-12-01&exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0',
+      '?category=world&from=2026-12-01&group=true&exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0',
     )
 
     await userEvent.selectOptions(screen.getByLabelText('Kaynak'), 'Kaynak A')
@@ -73,7 +73,7 @@ describe('haber filtreleri', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Bilim' }))
     await waitFor(() =>
-      expect(api.last('/news')?.search).toBe('?category=science&exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0'),
+      expect(api.last('/news')?.search).toBe('?category=science&group=true&exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0'),
     )
   })
 
@@ -81,7 +81,7 @@ describe('haber filtreleri', () => {
     const api = mockApi({ '/news': () => ok(newsList([newsItem])) })
     renderApp('/haberler?category=yok&from=dun')
     await screen.findByText('Deneme haberi')
-    expect(api.last('/news')?.search).toBe('?exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0')
+    expect(api.last('/news')?.search).toBe('?group=true&exclude=eurogamer%2Cpcgamer%2Crps&limit=30&offset=0')
   })
 
   it('daha fazla yükler', async () => {

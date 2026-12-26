@@ -18,6 +18,8 @@ it('hazır düzen yalnızca seçilen bölümleri açar, gerisi listede kalır', 
     'team',
     'matches',
     'fixtures',
+    'table',
+    'f1',
     'news:sports',
     'followed',
   ])

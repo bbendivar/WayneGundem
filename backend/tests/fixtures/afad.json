@@ -1,0 +1,36 @@
+[
+ {
+  "rms": "0.55",
+  "eventID": "739113",
+  "location": "Ege Denizi - [58.05 km] Datça (Muğla)",
+  "latitude": "36.17617",
+  "longitude": "27.53533",
+  "depth": "8.09",
+  "type": "ML",
+  "magnitude": "2.3",
+  "country": "Türkiye",
+  "province": "Muğla",
+  "district": "Datça",
+  "neighborhood": null,
+  "date": "2026-12-26T10:20:29",
+  "isEventUpdate": false,
+  "lastUpdateDate": null
+ },
+ {
+  "rms": "0.36",
+  "eventID": "739111",
+  "location": "Beyşehir (Konya)",
+  "latitude": "37.54767",
+  "longitude": "31.47917",
+  "depth": "7.08",
+  "type": "ML",
+  "magnitude": "2",
+  "country": "Türkiye",
+  "province": "Konya",
+  "district": "Beyşehir",
+  "neighborhood": "Yeşildağ",
+  "date": "2026-12-26T09:56:48",
+  "isEventUpdate": false,
+  "lastUpdateDate": null
+ }
+]

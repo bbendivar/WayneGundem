@@ -87,10 +87,10 @@ pub fn feed_ttl(feed: &Feed) -> std::time::Duration {
     }
 }
 
-/// Yayıncı tümden (`aa`) ya da bu kategoride (`sports:aa`) kapatılmış mı?
+/// Yayıncı tümden (`aa`), bu kategoride (`sports:aa`) ya da kategori bütünüyle (`sports:*`) kapatılmış mı?
 fn is_excluded(exclude: &[String], publisher: &str, category: Category) -> bool {
     exclude.iter().any(|entry| match entry.split_once(':') {
-        Some((only, id)) => id == publisher && only == category.id(),
+        Some((only, id)) => (id == "*" || id == publisher) && only == category.id(),
         None => entry == publisher,
     })
 }

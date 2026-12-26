@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use axum::{
     Json,
-    extract::{FromRequestParts, Query, State},
+    extract::{FromRequestParts, Query, State, rejection::JsonRejection},
     http::request::Parts,
 };
 use chrono::{Datelike, Duration, NaiveDate, Utc};
@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use crate::{
     errors::ApiError,
     models::{
-        CalendarEvent, Category, CustomFeed, Envelope, EventKind, Game, GameDeal, GamePrice,
-        Giveaway, Happening, Items, Meta, NewsItem, Place, PricePoint, SourceRef, SourceStatus,
-        Topic, TopicTrend, Weather,
+        CalendarEvent, Category, CustomFeed, Earthquake, Envelope, EventKind, Game, GameDeal,
+        GamePrice, Giveaway, Happening, Items, Meta, NewsItem, Place, PricePoint, SourceRef,
+        SourceStatus, Topic, TopicTrend, Weather,
     },
     providers::feed::normalize,
     services::{
@@ -24,11 +24,15 @@ use crate::{
         all_failed,
         dashboard::Dashboard,
         economy::{Economy, history_factor},
+        f1::Formula1,
         istanbul_date, merge_statuses,
         news::{Hidden, NewsFilter, Publisher},
+        screen::Screen,
         search::{SearchResults, SearchType},
         social::Platform,
         sports::League,
+        stories,
+        summary::SummaryState,
         trending,
     },
 };
@@ -161,11 +165,23 @@ pub async fn providers_status(State(app): Shared) -> Reply<Providers> {
     reply(Providers { providers }, vec![])
 }
 
+#[derive(Deserialize)]
+pub struct DashboardParams {
+    exclude: Option<String>,
+    mute: Option<String>,
+    #[serde(default)]
+    group: bool,
+}
+
 pub async fn dashboard(
     State(app): Shared,
-    Params(params): Params<HiddenParams>,
+    Params(params): Params<DashboardParams>,
 ) -> Reply<Dashboard> {
-    let (data, sources) = app.dashboard(&params.hidden()?).await;
+    let hidden = Hidden {
+        sources: id_list(params.exclude),
+        words: word_list(params.mute)?,
+    };
+    let (data, sources) = app.dashboard(&hidden, params.group).await;
     reply(data, sources)
 }
 
@@ -178,6 +194,9 @@ pub struct NewsParams {
     mute: Option<String>,
     /// Takip edilen kelimeler; en az biri geçen haberler.
     any: Option<String>,
+    /// `true`: aynı olayı anlatan haberler tek kayıtta birleşir.
+    #[serde(default)]
+    group: bool,
     q: Option<String>,
     from: Option<NaiveDate>,
     to: Option<NaiveDate>,
@@ -216,6 +235,11 @@ async fn news_page(app: &App, params: NewsParams) -> Reply<NewsPage> {
         },
     };
     let (items, available_sources, sources) = app.filtered_news(&filter).await;
+    let items = if params.group {
+        stories::group(items)
+    } else {
+        items
+    };
     let total = items.len();
     let items = items
         .into_iter()
@@ -542,6 +566,46 @@ pub async fn sports(State(app): Shared) -> Reply<Sports> {
         return reply(sports, sources);
     }
     reply_or_upstream(sports, sources)
+}
+
+pub async fn formula1(State(app): Shared) -> Reply<Formula1> {
+    let (formula1, sources) = app.formula1().await;
+    reply_or_upstream(formula1, sources)
+}
+
+pub async fn earthquakes(State(app): Shared) -> Reply<Items<Earthquake>> {
+    let quakes = app.earthquakes().await;
+    let items = quakes.value.map(Arc::unwrap_or_clone).unwrap_or_default();
+    reply_or_upstream(Items { items }, vec![quakes.status])
+}
+
+pub async fn screen(State(app): Shared) -> Reply<Screen> {
+    let (screen, sources) = app.screen().await;
+    reply_or_upstream(screen, sources)
+}
+
+pub async fn summary(State(app): Shared) -> Reply<SummaryState> {
+    reply(app.summary().await, vec![])
+}
+
+/// Ücretli istek. JSON gövdesi zorunlu: başka bir site, izin istemeden bu isteği gönderemez.
+pub async fn write_summary(
+    State(app): Shared,
+    body: Result<Json<HiddenParams>, JsonRejection>,
+) -> Reply<SummaryState> {
+    let Json(params) = body.map_err(|e| ApiError::InvalidParameter(e.body_text()))?;
+    reply(app.write_summary(&params.hidden()?).await?, vec![])
+}
+
+#[derive(Serialize)]
+pub struct Network {
+    /// Telefonun açacağı adres; uygulama ev ağına açılmadıysa `null`.
+    phone_url: Option<String>,
+}
+
+pub async fn network(State(app): Shared) -> Reply<Network> {
+    let phone_url = app.lan_url();
+    reply(Network { phone_url }, vec![])
 }
 
 pub async fn not_found() -> ApiError {

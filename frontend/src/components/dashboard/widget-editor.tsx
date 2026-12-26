@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,6 +12,7 @@ import {
   LayoutGrid,
   List,
   RectangleHorizontal,
+  RectangleVertical,
   RotateCcw,
   Square,
   Trash2,
@@ -22,12 +24,14 @@ import { PlacePicker } from '@/components/personal/place-picker'
 import { TeamPicker } from '@/components/personal/team-picker'
 import { FollowedWords, MutedWords } from '@/components/personal/word-editor'
 import { IconDisc } from '@/components/shared/icon-disc'
-import { Toggle } from '@/components/shared/toggle'
+import { SwitchRow } from '@/components/shared/switch-row'
+import { ChannelEditor } from '@/components/videos/channel-editor'
 import { Button } from '@/components/ui/button'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { categorySchema } from '@/types/api'
 import {
   displayOf,
+  hasCount,
   hasFooter,
   hasImages,
   hasItemViews,
@@ -41,6 +45,8 @@ import {
 import { CATEGORY_LABELS } from '@/utils/labels'
 import type { TeamFilter } from '@/utils/teams'
 import { categoryOf, idAfter, isAdded, metaOf, type Widget } from '@/utils/widgets'
+import { TableLeague } from '@/components/sports/league-table'
+import { MagnitudeSlider } from '@/components/quakes/magnitude-slider'
 import { EditFeed } from './feed-forms'
 import { LeaguePicker } from './league-picker'
 import { RatePicker } from './rate-picker'
@@ -62,6 +68,7 @@ const SHAPES: Option<Shape>[] = [
   { value: 'wide', label: 'Yatay', icon: RectangleHorizontal },
   { value: 'square', label: 'Kare', icon: Square },
   { value: 'circle', label: 'Yuvarlak', icon: Circle },
+  { value: 'poster', label: 'Afiş', icon: RectangleVertical },
 ]
 const TEAMS: Option<TeamFilter>[] = [
   { value: 'all', label: 'Hepsi', icon: CircleEllipsis },
@@ -84,7 +91,7 @@ function Choice<T extends string | number>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold">{label}</legend>
-      <div className="grid grid-cols-3 gap-2">
+      <div className={cn('grid gap-2', options.length === 4 ? 'grid-cols-4' : 'grid-cols-3')}>
         {options.map((option) => (
           <label
             key={option.value}
@@ -108,23 +115,6 @@ function Choice<T extends string | number>({
 
 const countLabel = (id: string) =>
   id === 'matches' ? 'Branş başına maç' : id === 'fixtures' ? 'Maç sayısı' : 'Öğe sayısı'
-
-function SwitchRow({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string
-  checked: boolean
-  onChange: (checked: boolean) => void
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-sm font-semibold">{label}</span>
-      <Toggle label={label} checked={checked} onChange={onChange} />
-    </div>
-  )
-}
 
 /** Eklenen akış kendi kutusunda durur ya da bir haber bölümüne karışır. */
 function FeedPlace({ widget, widgets, onChange }: Pick<WidgetEditorProps, 'widget' | 'widgets' | 'onChange'>) {
@@ -200,6 +190,11 @@ export function WidgetEditor({ widget, widgets, onChange, onOpen, onAdd, onRemov
       {widget.id === 'weather' && <PlacePicker />}
       {widget.id === 'team' && <TeamPicker />}
       {widget.id === 'followed' && <FollowedWords />}
+      {widget.id === 'videos' && <ChannelEditor />}
+      {widget.id === 'table' && <TableLeague value={display.league} onChange={(league) => set({ league })} />}
+      {widget.id === 'quakes' && (
+        <MagnitudeSlider value={display.magnitude} onChange={(magnitude) => set({ magnitude })} />
+      )}
       {hasBox && (
         <>
           <Choice label="Genişlik" options={WIDTHS} value={display.width} onChange={(width) => set({ width })} />
@@ -216,7 +211,7 @@ export function WidgetEditor({ widget, widgets, onChange, onOpen, onAdd, onRemov
           {hasItemViews(widget.id) && display.images && (
             <Choice label="Resim şekli" options={SHAPES} value={display.shape} onChange={(shape) => set({ shape })} />
           )}
-          {(hasItemViews(widget.id) || isMatches(widget.id)) && (
+          {hasCount(widget.id) && (
             <label className="block">
               <span className="mb-2 flex justify-between text-sm font-semibold">
                 {countLabel(widget.id)} <span className="tabular-nums">{display.count}</span>

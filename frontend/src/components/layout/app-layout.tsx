@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { NotificationWatcher } from '@/components/notifications/notification-watcher'
 import { Brand } from './brand'
 import { HeaderSearch } from './header-search'
 import { SidebarContent } from './sidebar-content'
@@ -57,6 +58,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <NotificationWatcher />
       <ScrollRestoration />
     </div>
   )

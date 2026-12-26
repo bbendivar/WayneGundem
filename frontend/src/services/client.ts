@@ -1,10 +1,11 @@
 import type { z } from 'zod'
 import { envelopeSchema, type SourceStatus } from '@/types/api'
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080/api/v1').replace(
-  /\/+$/,
-  '',
-)
+const BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  // Derlenmiş arayüzü backend kendisi sunar; telefondan da aynı adres çalışsın diye görelidir.
+  (import.meta.env.DEV ? 'http://127.0.0.1:8080/api/v1' : '/api/v1')
+).replace(/\/+$/, '')
 const TIMEOUT_MS = 25_000
 
 export type QueryParams = Record<string, string | number | undefined>
@@ -38,19 +39,35 @@ export function buildUrl(path: string, params: QueryParams = {}) {
   return `${BASE_URL}${path}${query ? `?${query}` : ''}`
 }
 
-export async function apiGet<T>(
+export const apiGet = <T>(
   path: string,
   schema: z.ZodType<T>,
   params?: QueryParams,
   signal?: AbortSignal,
+) => request(buildUrl(path, params), schema, { headers: { Accept: 'application/json' } }, TIMEOUT_MS, signal)
+
+export const apiPost = <T>(path: string, schema: z.ZodType<T>, body: object, timeoutMs: number) =>
+  request(
+    buildUrl(path),
+    schema,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
+    timeoutMs,
+  )
+
+async function request<T>(
+  url: string,
+  schema: z.ZodType<T>,
+  init: RequestInit,
+  timeoutMs: number,
+  signal?: AbortSignal,
 ): Promise<ApiResult<T>> {
-  const timeout = AbortSignal.timeout(TIMEOUT_MS)
+  const timeout = AbortSignal.timeout(timeoutMs)
   let status: number
   let body: string
   try {
-    const response = await fetch(buildUrl(path, params), {
+    const response = await fetch(url, {
+      ...init,
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      headers: { Accept: 'application/json' },
     })
     status = response.status
     body = await response.text()
@@ -59,7 +76,7 @@ export async function apiGet<T>(
     if (timeout.aborted) {
       throw new ApiError('timeout', 'Sunucu zamanında yanıt vermedi.')
     }
-    throw new ApiError('network_error', 'Sunucuya bağlanılamadı. Backend çalışıyor mu?')
+    throw new ApiError('network_error', 'Sunucuya bağlanılamadı. GÜNDEM çalışıyor mu?')
   }
 
   const envelope = envelopeSchema.safeParse(parseJson(body))

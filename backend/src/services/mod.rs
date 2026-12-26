@@ -5,11 +5,17 @@ pub mod calendar;
 pub mod dashboard;
 pub mod economy;
 pub mod events;
+pub mod f1;
 pub mod games;
+pub mod network;
 pub mod news;
+pub mod quakes;
+pub mod screen;
 pub mod search;
 pub mod social;
 pub mod sports;
+pub mod stories;
+pub mod summary;
 pub mod text;
 pub mod trending;
 pub mod weather;
@@ -17,6 +23,7 @@ pub mod weather;
 use std::{
     collections::HashMap,
     future::Future,
+    net::SocketAddr,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -29,14 +36,15 @@ use crate::{
     config::Config,
     errors::ProviderError,
     models::{
-        AiModel, CalendarEvent, CustomFeed, Game, GameDeal, GamePrice, Giveaway, Happening, Health,
-        Leaderboard, Match, NewsItem, OpenModel, Place, PricePoint, SocialTrend, SourceRef,
-        SourceStatus, Weather,
+        AiModel, CalendarEvent, CustomFeed, DriverStanding, Earthquake, Episode, Game, GameDeal,
+        GamePrice, Giveaway, Happening, Health, LastRace, Leaderboard, Match, Movie, NewsItem,
+        OpenModel, Place, PricePoint, Race, SocialTrend, SourceRef, SourceStatus, TeamStanding,
+        Weather,
     },
     providers::{
-        ARENA, BLUESKY, CHEAPSHARK, CONFS_TECH, EPIC, Endpoints, FRANKFURTER, GAMERPOWER, GOLD_API,
-        GOOGLE_TRENDS, HUGGINGFACE, IZMIR, MASTODON, NAGER, OPEN_METEO, OPENROUTER, Provider,
-        STEAM, TCMB, THESPORTSDB, X,
+        AFAD, ARENA, BLUESKY, CHEAPSHARK, CONFS_TECH, EPIC, Endpoints, FRANKFURTER, GAMERPOWER,
+        GOLD_API, GOOGLE_TRENDS, HUGGINGFACE, ITUNES, IZMIR, JOLPICA, MASTODON, NAGER, OPEN_METEO,
+        OPENROUTER, Provider, STEAM, TCMB, THESPORTSDB, TMDB, TVMAZE, WIKIDATA, X,
         economy::{gold::Quote, tcmb::Bulletin},
         games::steam::Featured,
         http::Http,
@@ -61,6 +69,7 @@ pub mod ttl {
     pub const HISTORY: Duration = Duration::from_secs(3 * 60 * 60);
     pub const MATCHES: Duration = Duration::from_secs(15 * 60);
     pub const UPCOMING: Duration = Duration::from_secs(60 * 60);
+    pub const QUAKES: Duration = Duration::from_secs(2 * 60);
     pub const DAILY: Duration = Duration::from_secs(24 * 60 * 60);
 }
 
@@ -119,6 +128,17 @@ pub struct App {
     matches: TtlCache<Vec<Match>>,
     board: Mutex<sports::Board>,
     sports_interval: Duration,
+    quakes: TtlCache<Vec<Earthquake>>,
+    races: TtlCache<Vec<Race>>,
+    last_race: TtlCache<Option<LastRace>>,
+    drivers: TtlCache<Vec<DriverStanding>>,
+    teams: TtlCache<Vec<TeamStanding>>,
+    episodes: TtlCache<Vec<Episode>>,
+    movies: TtlCache<Vec<Movie>>,
+    youtube: TtlCache<HashMap<String, String>>,
+    tmdb_token: Option<String>,
+    summarizer: summary::Summarizer,
+    addr: SocketAddr,
 }
 
 /// Bir kaynaktan gelen veri ve o kaynağın durumu.
@@ -129,13 +149,9 @@ pub struct Sourced<T> {
 }
 
 impl App {
-    pub fn new(
-        config: &Config,
-        endpoints: Endpoints,
-        feeds: Vec<Feed>,
-    ) -> Result<Self, reqwest::Error> {
+    pub fn new(config: &Config, endpoints: Endpoints, feeds: Vec<Feed>) -> Result<Self, String> {
         Ok(Self {
-            http: Http::new(config)?,
+            http: Http::new(config).map_err(|e| e.to_string())?,
             endpoints,
             started: Instant::now(),
             health: Mutex::default(),
@@ -164,7 +180,23 @@ impl App {
             matches: TtlCache::new(8),
             board: Mutex::default(),
             sports_interval: config.sports_interval,
+            quakes: TtlCache::new(1),
+            races: TtlCache::new(2),
+            last_race: TtlCache::new(1),
+            drivers: TtlCache::new(1),
+            teams: TtlCache::new(1),
+            episodes: TtlCache::new(2),
+            movies: TtlCache::new(2),
+            youtube: TtlCache::new(2),
+            tmdb_token: config.tmdb_token.clone(),
+            summarizer: summary::Summarizer::new(config)?,
+            addr: config.addr,
         })
+    }
+
+    /// Telefonun açacağı adres; yalnızca ev ağına açıksa vardır.
+    pub fn lan_url(&self) -> Option<String> {
+        network::lan_url(self.addr)
     }
 
     /// Bütün kaynak istekleri buradan geçer: cache, durum kaydı ve loglama tek yerdedir.
@@ -253,13 +285,20 @@ impl App {
             (OPEN_METEO, ttl::WEATHER),
             (CONFS_TECH, ttl::DAILY),
             (IZMIR, ttl::UPCOMING),
+            (JOLPICA, ttl::UPCOMING),
+            (AFAD, ttl::QUAKES),
+            (TVMAZE, ttl::HISTORY),
+            (ITUNES, ttl::HISTORY),
+            (WIKIDATA, ttl::DAILY),
         ];
+        let tmdb = self.tmdb_token.as_ref().map(|_| (TMDB, ttl::HISTORY));
         let x = self.x_token.as_ref().map(|_| (X, ttl::PAID));
         feeds
             .chain(
                 others
                     .into_iter()
                     .chain(x)
+                    .chain(tmdb)
                     .map(|(p, ttl)| report(p.id, p.name.into(), p, ttl)),
             )
             .collect()

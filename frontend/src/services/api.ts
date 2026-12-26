@@ -1,4 +1,6 @@
 import {
+  earthquakesSchema,
+  formula1Schema,
   happeningsSchema,
   historySchema,
   placesSchema,
@@ -17,21 +19,27 @@ import {
   newsListSchema,
   providersSchema,
   publishersSchema,
+  networkSchema,
+  screenSchema,
   searchSchema,
   socialSchema,
   sportsSchema,
+  summarySchema,
   type Category,
   type Kind,
   type Topic,
 } from '@/types/api'
-import { apiGet } from './client'
+import { apiGet, apiPost } from './client'
 
 export const NEWS_PAGE_SIZE = 30
 
 /** `exclude`: kapatılan yayıncılar, `mute`: haberleri gizlenen kelimeler; ikisi de virgüllü. */
 export type HiddenFilters = { exclude?: string; mute?: string }
 
-export type NewsFilters = HiddenFilters & {
+/** `true`: aynı olayı anlatan haberler birleşir. */
+export type Grouping = { group?: string }
+
+export type NewsFilters = HiddenFilters & Grouping & {
   /** Virgüllü kelimeler; en az biri geçen haberler gelir. */
   any?: string
   category?: Category
@@ -51,7 +59,7 @@ export type SearchFilters = {
   to?: string
 }
 
-export const getDashboard = (hidden: HiddenFilters, signal?: AbortSignal) =>
+export const getDashboard = (hidden: HiddenFilters & Grouping, signal?: AbortSignal) =>
   apiGet('/dashboard', dashboardSchema, hidden, signal)
 
 export const getNewsSources = (signal?: AbortSignal) =>
@@ -114,3 +122,19 @@ export const findPlaces = (q: string, signal?: AbortSignal) =>
 
 export const getHappenings = (signal?: AbortSignal) =>
   apiGet('/events', happeningsSchema, {}, signal)
+
+export const getFormula1 = (signal?: AbortSignal) =>
+  apiGet('/sports/f1', formula1Schema, {}, signal)
+
+export const getEarthquakes = (signal?: AbortSignal) =>
+  apiGet('/earthquakes', earthquakesSchema, {}, signal)
+
+export const getScreen = (signal?: AbortSignal) => apiGet('/screen', screenSchema, {}, signal)
+
+export const getNetwork = (signal?: AbortSignal) => apiGet('/network', networkSchema, {}, signal)
+
+export const getSummary = (signal?: AbortSignal) => apiGet('/summary', summarySchema, {}, signal)
+
+/** Ücretli: yalnızca kullanıcı düğmeye basınca çağrılır. */
+export const writeSummary = (hidden: HiddenFilters) =>
+  apiPost('/summary', summarySchema, hidden, 3 * 60_000)

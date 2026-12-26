@@ -20,7 +20,7 @@ const game = (id: string, home: string, away: string) => ({
   away: { name: away, badge_url: null },
 })
 const leagues = [
-  { id: '4339', name: 'Süper Lig', sport: 'football', broadcasters: ['beIN SPORTS'], upcoming: [game('a', 'Çorum', 'Konyaspor')], results: [] },
+  { id: '4339', name: 'Süper Lig', sport: 'football', broadcasters: ['beIN SPORTS'], upcoming: [game('a', 'Çorum', 'Konyaspor')], results: [], table: null },
   {
     id: '4546',
     name: 'EuroLeague',
@@ -28,12 +28,13 @@ const leagues = [
     broadcasters: ['S Sport'],
     upcoming: [game('b', 'Bayern', 'Besiktas Basketbol'), game('c', 'Baskonia', 'Valencia')],
     results: [],
+    table: null,
   },
 ]
 
 // Yalnızca haber bölümleri görünsün; diğer uç noktalar bu testlerin konusu değil.
 beforeEach(() => {
-  const hidden = ['weather', 'followed', 'team', 'happenings', 'wishlist', 'saved', 'rates', 'matches', 'fixtures', 'trending', 'events', 'social', 'ai', 'giveaways', 'deals']
+  const hidden = ['weather', 'followed', 'team', 'happenings', 'wishlist', 'saved', 'rates', 'matches', 'fixtures', 'trending', 'events', 'social', 'ai', 'giveaways', 'deals', 'top', 'table', 'f1', 'quakes', 'videos', 'series', 'movies']
   localStorage.setItem(
     'gundem-anasayfa',
     JSON.stringify([
@@ -193,7 +194,7 @@ it('döviz bölümünü simge ve fiyata kadar küçültür', async () => {
   await userEvent.click(settings.getByRole('switch', { name: 'ABD doları' }))
   await userEvent.click(settings.getByRole('switch', { name: 'Gram altın' }))
   expect(block()).toHaveTextContent('Hiçbir kur seçili değil')
-  expect(JSON.parse(localStorage.getItem('gundem-tercihler')!).rates).toEqual([])
+  expect(JSON.parse(localStorage.getItem('gundem-ayarlar')!).rates).toEqual([])
 })
 
 it('maçları Türk ve yabancı takımlara göre süzer', async () => {

@@ -28,6 +28,11 @@ pub fn api() -> Router<Arc<App>> {
         .route("/weather/places", get(h::weather_places))
         .route("/events", get(h::events))
         .route("/sports", get(h::sports))
+        .route("/sports/f1", get(h::formula1))
+        .route("/earthquakes", get(h::earthquakes))
+        .route("/screen", get(h::screen))
+        .route("/summary", get(h::summary).post(h::write_summary))
+        .route("/network", get(h::network))
         .route("/health", get(h::health))
         .route("/providers/status", get(h::providers_status))
 }

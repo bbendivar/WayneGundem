@@ -6,6 +6,7 @@ import type { NewsItem } from '@/types/api'
 import { CATEGORY_LABELS } from '@/utils/labels'
 import { CATEGORY_TONES, toneStyle } from '@/utils/tones'
 import { NewsMeta } from './news-meta'
+import { RelatedNews } from './related-news'
 
 // Bağlantı bütün kartı kaplar; ekran okuyucu yine de tek bağlantı duyar.
 const COVER_LINK = 'after:absolute after:inset-0 after:content-[""]'
@@ -41,7 +42,10 @@ export function NewsCard({ item }: { item: NewsItem }) {
           </p>
         )}
         <div className="mt-auto flex items-end gap-1 pt-1">
-          <NewsMeta item={item} className="min-w-0 flex-1 text-muted-foreground" />
+          <div className="min-w-0 flex-1 space-y-1 text-xs text-muted-foreground">
+            <NewsMeta item={item} />
+            <RelatedNews items={item.related} />
+          </div>
           <SaveButton item={{ ...item, kind: 'news', source: item.source.name }} className="-my-1" />
         </div>
       </div>

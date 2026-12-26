@@ -15,12 +15,15 @@ type SectionSourcesProps = {
   onAddSection: (source: Publisher['source']) => void
 }
 
-/** Bir haber bölümünü besleyen yayıncılar; her biri yalnızca o bölüm için kapatılır. */
-export function SectionSources({ category, hasSection, onAddSection }: SectionSourcesProps) {
+type SourceListProps = { publishers: Publisher[]; category: Category } & Partial<
+  Pick<SectionSourcesProps, 'hasSection' | 'onAddSection'>
+>
+
+/** Bir kategorinin yayıncıları, tek tek açılıp kapatılır. */
+export function SourceList({ publishers, category, hasSection, onAddSection }: SourceListProps) {
   const { settings, update } = useSettings()
   const { hiddenSources } = settings
-
-  const list = (publishers: Publisher[], shown: Category) => (
+  return (
     <ul className="space-y-1">
       {publishers.map((publisher) => {
         const { source, language } = publisher
@@ -30,7 +33,7 @@ export function SectionSources({ category, hasSection, onAddSection }: SectionSo
               {source.name}
               {language === 'en' && <span className="font-normal text-muted-foreground"> · İngilizce</span>}
             </p>
-            {!hasSection(source.id) && (
+            {onAddSection && !hasSection?.(source.id) && (
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -43,9 +46,9 @@ export function SectionSources({ category, hasSection, onAddSection }: SectionSo
             )}
             <Toggle
               label={source.name}
-              checked={isSourceOpen(hiddenSources, source.id, shown)}
+              checked={isSourceOpen(hiddenSources, source.id, category)}
               onChange={(open) =>
-                update({ hiddenSources: toggleSource(hiddenSources, publisher, shown, open) })
+                update({ hiddenSources: toggleSource(hiddenSources, publisher, category, open) })
               }
             />
           </li>
@@ -53,10 +56,31 @@ export function SectionSources({ category, hasSection, onAddSection }: SectionSo
       })}
     </ul>
   )
+}
 
+/** Bir haber bölümünü besleyen yayıncılar; her biri yalnızca o bölüm için kapatılır. */
+export function SectionSources({ category, hasSection, onAddSection }: SectionSourcesProps) {
+  const { settings, update } = useSettings()
+  const isClosed = category !== undefined && settings.hiddenCategories.includes(category)
+  const list = (publishers: Publisher[], shown: Category) => (
+    <SourceList publishers={publishers} category={shown} hasSection={hasSection} onAddSection={onAddSection} />
+  )
   return (
     <section aria-label="Kaynaklar">
       <h4 className="mb-1 text-sm font-semibold">Kaynaklar</h4>
+      {isClosed && (
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border bg-card-solid p-3 text-sm">
+          <p>Bu kategori Ayarlar’dan kapatılmış; bölüm görünmez.</p>
+          <Button
+            size="sm"
+            onClick={() =>
+              update({ hiddenCategories: settings.hiddenCategories.filter((id) => id !== category) })
+            }
+          >
+            Aç
+          </Button>
+        </div>
+      )}
       <p className="mb-3 text-xs text-muted-foreground">
         {category
           ? `Kapattığınız kaynak yalnızca ${CATEGORY_LABELS[category]} haberlerinden kalkar.`

@@ -1,15 +1,12 @@
 import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { downloadFile } from '@/utils/download'
 import { createBackup, readBackup, restoreBackup, type Backup as BackupData } from '@/utils/backup'
 
 function download() {
-  const file = new Blob([JSON.stringify(createBackup(localStorage), null, 2)], { type: 'application/json' })
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(file)
-  link.download = `gundem-yedek-${new Date().toLocaleDateString('sv')}.json`
-  link.click()
-  URL.revokeObjectURL(link.href)
+  const name = `gundem-yedek-${new Date().toLocaleDateString('sv')}.json`
+  downloadFile(name, 'application/json', JSON.stringify(createBackup(localStorage), null, 2))
 }
 
 /** Düzenleri, tercihleri ve kaydedilenleri dosyaya yazar, dosyadan geri yükler. */
@@ -35,8 +32,7 @@ export function Backup() {
   }
 
   return (
-    <section aria-label="Yedek" className="mt-5 border-t pt-4">
-      <h3 className="mb-1 text-sm font-semibold">Yedek</h3>
+    <section aria-label="Yedek">
       <p className="mb-2 text-xs text-muted-foreground">
         Düzenler, tercihler, kaydedilenler ve istek listesi dosyaya yazılır; başka tarayıcıda açabilirsiniz.
       </p>

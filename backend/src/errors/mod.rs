@@ -32,6 +32,8 @@ pub enum ProviderError {
 pub enum ApiError {
     InvalidParameter(String),
     NotFound,
+    /// İstek geçerli ama şu an yapılamaz (anahtar yok, günlük sınır doldu).
+    Unavailable(String),
     Upstream(Vec<SourceStatus>),
 }
 
@@ -45,6 +47,7 @@ impl IntoResponse for ApiError {
                 "Böyle bir uç nokta yok".into(),
                 vec![],
             ),
+            Self::Unavailable(m) => (StatusCode::CONFLICT, "unavailable", m, vec![]),
             Self::Upstream(sources) => (
                 StatusCode::BAD_GATEWAY,
                 "upstream_unavailable",

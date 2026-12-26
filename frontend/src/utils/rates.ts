@@ -1,3 +1,4 @@
+import type { RateAlert } from '@/hooks/use-settings'
 import type { Economy } from '@/types/api'
 
 /** Ana sayfada seçilebilen kurlar; kodlar backend ile aynıdır. */
@@ -33,6 +34,15 @@ export const rateValue = (economy: Economy, code: string) =>
   economy.metals.find(({ id }) => id === code)?.try_per_gram ??
   economy.rates.find((rate) => rate.code === code)?.selling ??
   null
+
+/** Sınırını geçen alarmlar ve o andaki fiyat. */
+export const reachedAlerts = (economy: Economy, alerts: RateAlert[]) =>
+  alerts.flatMap((alert) => {
+    const value = rateValue(economy, alert.code)
+    if (value === null) return []
+    const isReached = alert.direction === 'above' ? value >= alert.value : value <= alert.value
+    return isReached ? [{ alert, value }] : []
+  })
 
 const isMetal = (code: string) => code.startsWith('XA')
 

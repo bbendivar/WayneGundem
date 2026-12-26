@@ -1,3 +1,4 @@
+import { CalendarButton } from '@/components/shared/calendar-button'
 import { ExternalLink } from '@/components/shared/external-link'
 import type { Happening } from '@/types/api'
 import { formatShortDay } from '@/utils/format'
@@ -32,6 +33,16 @@ export function HappeningList({ items }: { items: Happening[] }) {
               {item.is_free && ' · Ücretsiz'}
             </p>
           </div>
+          <CalendarButton
+            entry={{
+              id: item.id,
+              title: item.title,
+              start: item.starts_on,
+              end: item.ends_on,
+              location: item.online ? 'Çevrim içi' : [item.venue, item.city].filter(Boolean).join(', '),
+              url: item.url,
+            }}
+          />
         </li>
       ))}
     </ul>

@@ -35,11 +35,13 @@ const ROW_IMAGE: Record<Shape, string> = {
   wide: 'h-13 w-[4.75rem] rounded-xl',
   square: 'size-14 rounded-xl',
   circle: 'size-14 rounded-full',
+  poster: 'h-18 w-12 rounded-lg',
 }
 const CARD_IMAGE: Record<Shape, string> = {
   wide: 'aspect-video w-full rounded-none',
   square: 'aspect-square w-full rounded-none',
   circle: 'mx-auto mt-3 aspect-square w-3/5 rounded-full',
+  poster: 'aspect-2/3 w-full rounded-none',
 }
 
 function Title({ item, className }: { item: Item; className: string }) {

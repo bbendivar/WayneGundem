@@ -5,7 +5,7 @@ import { byDay, isAwaitingScore, pickLeagues, upcomingOf } from './sports'
 
 const game = (id: string, starts_at: string) => ({ ...match, id, starts_at }) as Match
 const league = (id: string, sport: League['sport'], upcoming: Match[]): League => ({
-  id, name: id, sport, broadcasters: [], upcoming, results: [],
+  id, name: id, sport, broadcasters: [], upcoming, results: [], table: null,
 })
 
 it('liglerin maçlarını tek sırada, Türkiye gününe göre ayırır', () => {

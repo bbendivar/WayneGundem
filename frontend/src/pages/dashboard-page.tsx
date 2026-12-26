@@ -8,6 +8,7 @@ import { SourceProblems } from '@/components/shared/source-info'
 import { EmptyState, ListSkeleton, QueryState } from '@/components/shared/states'
 import { useDashboard } from '@/hooks/queries'
 import { useLayouts } from '@/hooks/use-layouts'
+import { useSettings } from '@/hooks/use-settings'
 import type { Dashboard, SourceStatus } from '@/types/api'
 import { displayOf } from '@/utils/display'
 import { formatClock, formatToday } from '@/utils/format'
@@ -40,7 +41,11 @@ type DashboardBlocksProps = {
 function DashboardBlocks({ widgets, data, sources, editing, onEdit }: DashboardBlocksProps) {
   const failed = failedOf(sources)
   const shown = widgets.filter((widget) => widget.visible)
-  const visible = shown.filter(({ into }) => !into)
+  const { hiddenCategories } = useSettings().settings
+  const visible = shown.filter(({ id, into }) => {
+    const category = categoryOf(id)
+    return !into && !(category && hiddenCategories.includes(category))
+  })
   const feedsOf = (id: string) => {
     const category = categoryOf(id)
     return category ? shown.filter(({ into }) => into === category) : []

@@ -1,3 +1,4 @@
+import { CalendarButton } from '@/components/shared/calendar-button'
 import { ExternalLink } from '@/components/shared/external-link'
 import type { CalendarEvent } from '@/types/api'
 import { formatShortDay, formatWeekday } from '@/utils/format'
@@ -35,6 +36,15 @@ export function EventList({ items }: { items: CalendarEvent[] }) {
                 {event.note && ` · ${event.note}`}
               </p>
             </div>
+            <CalendarButton
+              entry={{
+                id: event.id,
+                title: event.title,
+                start: event.date,
+                end: event.end_date ?? event.date,
+                url: event.url ?? undefined,
+              }}
+            />
           </li>
         )
       })}

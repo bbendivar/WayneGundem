@@ -1,0 +1,24 @@
+[package]
+name = "gundem-launcher"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "GUNDEM"
+path = "src/main.rs"
+
+[[bin]]
+name = "GUNDEM-Kurulum"
+path = "src/bin/kurulum.rs"
+required-features = ["kurulum"]
+
+[features]
+# Paket klasörünü (GUNDEM_PAKET) exe'nin içine koyar; scripts/paketle.ps1 kullanır.
+kurulum = []
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+strip = true

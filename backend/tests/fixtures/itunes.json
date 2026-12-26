@@ -1,0 +1,246 @@
+{
+ "feed": {
+  "author": {
+   "name": {
+    "label": "iTunes Store"
+   },
+   "uri": {
+    "label": "http://www.apple.com/uk/itunes/"
+   }
+  },
+  "entry": [
+   {
+    "im:name": {
+     "label": "The Odyssey (2026)"
+    },
+    "rights": {
+     "label": "© 2025 Universal Studios. All Rights Reserved."
+    },
+    "im:image": [
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/59/00/20/59002097-f08b-d92b-13ec-e62da90dc29b/UNI_ODYSSEY_THE_TH_ITUNES_02595_MLWW_ARTWORK_TR_ARTWORK_TR_2000x3000_5LMHTJ00002QGU.jpg/40x60bb.png",
+      "attributes": {
+       "height": "60"
+      }
+     },
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/59/00/20/59002097-f08b-d92b-13ec-e62da90dc29b/UNI_ODYSSEY_THE_TH_ITUNES_02595_MLWW_ARTWORK_TR_ARTWORK_TR_2000x3000_5LMHTJ00002QGU.jpg/40x60bb.png",
+      "attributes": {
+       "height": "60"
+      }
+     },
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/59/00/20/59002097-f08b-d92b-13ec-e62da90dc29b/UNI_ODYSSEY_THE_TH_ITUNES_02595_MLWW_ARTWORK_TR_ARTWORK_TR_2000x3000_5LMHTJ00002QGU.jpg/115x170bb.png",
+      "attributes": {
+       "height": "170"
+      }
+     }
+    ],
+    "summary": {
+     "label": "Christopher Nolan brings Homer's foundational saga of heroes, gods and monsters to the screen as a mythic action epic shot around the globe. An unrivaled cinematic event, The Odyssey stars an extraordinary cast led by Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Lupita Nyong'o and Samantha Morton, with Zendaya and Charlize Theron."
+    },
+    "im:rentalPrice": {
+     "label": "₺29,99",
+     "attributes": {
+      "amount": "29.99",
+      "currency": "TRY"
+     }
+    },
+    "im:price": {
+     "label": "₺199,99",
+     "attributes": {
+      "amount": "199.99",
+      "currency": "TRY"
+     }
+    },
+    "im:contentType": {
+     "attributes": {
+      "term": "Movie",
+      "label": "Movie"
+     }
+    },
+    "title": {
+     "label": "The Odyssey (2026) - Christopher Nolan"
+    },
+    "link": [
+     {
+      "attributes": {
+       "rel": "alternate",
+       "type": "text/html",
+       "href": "https://itunes.apple.com/tr/movie/the-odyssey-2026/id6822007631?uo=2"
+      }
+     },
+     {
+      "im:duration": {
+       "label": "148051.0"
+      },
+      "attributes": {
+       "title": "Preview",
+       "rel": "enclosure",
+       "type": "video/x-m4v",
+       "href": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/3f/ab/86/3fab8621-1b37-6250-fc05-cdf90792034d/mzvf_3040706812635322892.640x354.h264lc.U.p.m4v",
+       "im:assetType": "preview"
+      }
+     }
+    ],
+    "id": {
+     "label": "https://itunes.apple.com/tr/movie/the-odyssey-2026/id6822007631?uo=2",
+     "attributes": {
+      "im:id": "6822007631"
+     }
+    },
+    "im:artist": {
+     "label": "Christopher Nolan",
+     "attributes": {
+      "href": "https://itunes.apple.com/tr/artist/matt-damon/189031776?uo=2"
+     }
+    },
+    "category": {
+     "attributes": {
+      "im:id": "4401",
+      "term": "Action & Adventure",
+      "scheme": "https://itunes.apple.com/tr/genre/films-action-adventure/id4401?uo=2",
+      "label": "Action & Adventure"
+     }
+    },
+    "im:releaseDate": {
+     "label": "2026-07-17T00:00:00-07:00",
+     "attributes": {
+      "label": "17 July 2026"
+     }
+    }
+   },
+   {
+    "im:name": {
+     "label": "Dune: Part Two"
+    },
+    "rights": {
+     "label": "© 2023 Warner Bros. Entertainment Inc. and Legendary."
+    },
+    "im:image": [
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/a1/55/24/a15524ae-9cfe-1465-5782-83447cc248d3/780d6664-4c8a-4288-b33d-62e438b11792_DUNE_PART2_PVOD_V_DD_KA_TT_2000x3000_300dpi_TR-srgb.lsr/40x60bb.png",
+      "attributes": {
+       "height": "60"
+      }
+     },
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/a1/55/24/a15524ae-9cfe-1465-5782-83447cc248d3/780d6664-4c8a-4288-b33d-62e438b11792_DUNE_PART2_PVOD_V_DD_KA_TT_2000x3000_300dpi_TR-srgb.lsr/40x60bb.png",
+      "attributes": {
+       "height": "60"
+      }
+     },
+     {
+      "label": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/a1/55/24/a15524ae-9cfe-1465-5782-83447cc248d3/780d6664-4c8a-4288-b33d-62e438b11792_DUNE_PART2_PVOD_V_DD_KA_TT_2000x3000_300dpi_TR-srgb.lsr/115x170bb.png",
+      "attributes": {
+       "height": "170"
+      }
+     }
+    ],
+    "summary": {
+     "label": "Dune: Part Two explores the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, he endeavours to prevent a terrible future only he can foresee."
+    },
+    "im:rentalPrice": {
+     "label": "₺24,99",
+     "attributes": {
+      "amount": "24.99",
+      "currency": "TRY"
+     }
+    },
+    "im:price": {
+     "label": "₺179,99",
+     "attributes": {
+      "amount": "179.99",
+      "currency": "TRY"
+     }
+    },
+    "im:contentType": {
+     "attributes": {
+      "term": "Movie",
+      "label": "Movie"
+     }
+    },
+    "title": {
+     "label": "Dune: Part Two - Denis Villeneuve"
+    },
+    "link": [
+     {
+      "attributes": {
+       "rel": "alternate",
+       "type": "text/html",
+       "href": "https://itunes.apple.com/tr/movie/dune-part-two/id1725365997?uo=2"
+      }
+     },
+     {
+      "im:duration": {
+       "label": "183461.0"
+      },
+      "attributes": {
+       "title": "Preview",
+       "rel": "enclosure",
+       "type": "video/x-m4v",
+       "href": "https://video-ssl.itunes.apple.com/itunes-assets/Video126/v4/a9/2b/1b/a92b1b96-49a3-eb2a-760b-c0362c2e2200/mzvf_6962899813759669582.640x448.h264lc.U.p.m4v",
+       "im:assetType": "preview"
+      }
+     }
+    ],
+    "id": {
+     "label": "https://itunes.apple.com/tr/movie/dune-part-two/id1725365997?uo=2",
+     "attributes": {
+      "im:id": "1725365997"
+     }
+    },
+    "im:artist": {
+     "label": "Denis Villeneuve",
+     "attributes": {
+      "href": "https://itunes.apple.com/tr/artist/denis-villeneuve/280188555?uo=2"
+     }
+    },
+    "category": {
+     "attributes": {
+      "im:id": "4401",
+      "term": "Action & Adventure",
+      "scheme": "https://itunes.apple.com/tr/genre/films-action-adventure/id4401?uo=2",
+      "label": "Action & Adventure"
+     }
+    },
+    "im:releaseDate": {
+     "label": "2024-03-01T00:00:00-07:00",
+     "attributes": {
+      "label": "01 March 2024"
+     }
+    }
+   }
+  ],
+  "updated": {
+   "label": "2026-12-26T07:00:04-07:00"
+  },
+  "rights": {
+   "label": "Copyright 2008 Apple Inc."
+  },
+  "title": {
+   "label": "iTunes Store: Top Films"
+  },
+  "icon": {
+   "label": "http://itunes.apple.com/favicon.ico"
+  },
+  "link": [
+   {
+    "attributes": {
+     "rel": "alternate",
+     "type": "text/html",
+     "href": "https://itunes.apple.com/WebObjects/MZStore.woa/wa/viewTop?cc=tr&id=134587&popId=15"
+    }
+   },
+   {
+    "attributes": {
+     "rel": "self",
+     "href": "https://itunes.apple.com/tr/rss/topmovies/limit=5/json"
+    }
+   }
+  ],
+  "id": {
+   "label": "https://itunes.apple.com/tr/rss/topmovies/limit=5/json"
+  }
+ }
+}

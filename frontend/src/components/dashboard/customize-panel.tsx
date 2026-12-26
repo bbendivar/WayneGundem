@@ -216,7 +216,10 @@ export function CustomizePanel(props: CustomizePanelProps) {
               </div>
               {isAdding && <AddFeed widgets={widgets} onChange={onChange} />}
               <WidgetOrder widgets={widgets} onChange={onChange} lastEdited={lastEdited} onEdit={onEdit} />
-              <Backup />
+              <div className="mt-5 border-t pt-4">
+                <h3 className="mb-1 text-sm font-semibold">Yedek</h3>
+                <Backup />
+              </div>
             </>
           )}
         </div>

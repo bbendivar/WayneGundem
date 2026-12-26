@@ -36,6 +36,7 @@ export const newsItem: NewsItem = {
   category: 'turkey',
   topics: [],
   language: 'tr',
+  related: [],
   published_at: '2026-12-26T08:00:00Z',
   source,
 }
@@ -114,6 +115,7 @@ export const sports = {
       id: '4339',
       name: 'Süper Lig',
       sport: 'football',
+      table: null,
       broadcasters: ['beIN SPORTS'],
       upcoming: [match],
       results: [
@@ -129,10 +131,11 @@ export const sports = {
         },
       ],
     },
-    { id: '4328', name: 'Premier League', sport: 'football', broadcasters: [], upcoming: [], results: [] },
+    { id: '4328', name: 'Premier League', sport: 'football', broadcasters: [], upcoming: [], results: [], table: null },
   ],
 }
 export const emptyDashboard = {
+  top_stories: [],
   latest: [],
   sections: [],
   giveaways: [],

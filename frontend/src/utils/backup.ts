@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { GENERAL_KEY, LAYOUTS_KEY } from '@/hooks/use-layouts'
-import { SETTINGS_KEY } from '@/hooks/use-settings'
+import { OLD_SETTINGS_KEY, SETTINGS_KEY } from '@/hooks/use-settings'
 
-const KEYS = [GENERAL_KEY, LAYOUTS_KEY, SETTINGS_KEY, 'gundem-tema']
+const KEYS = [GENERAL_KEY, LAYOUTS_KEY, SETTINGS_KEY, OLD_SETTINGS_KEY, 'gundem-tema']
 
 const backupSchema = z.object({
   app: z.literal('gundem'),

@@ -38,7 +38,7 @@ it('varsayılana dönünce eklenen kaynak silinmez', () => {
 it('görünüm ayarını saklar, bozuk alanı yok sayar', () => {
   const stored = [{ id: 'giveaways', visible: true, style: { view: 'slider', width: 9, images: false, count: 99 } }]
   const [widget] = parseWidgets(JSON.stringify(stored))
-  expect(displayOf(widget)).toEqual({ width: 3, view: 'slider', images: false, shape: 'wide', header: true, footer: true, labels: true, chart: false, teams: 'all', hiddenLeagues: [], channels: true, results: true, count: 6 })
+  expect(displayOf(widget)).toEqual({ width: 3, view: 'slider', images: false, shape: 'wide', header: true, footer: true, labels: true, chart: false, teams: 'all', hiddenLeagues: [], channels: true, results: true, league: '4339', magnitude: 3, count: 6 })
   const broken = parseWidgets('[{"id":"deals","visible":true,"style":"x"}]')
   expect(broken[0]).toMatchObject({ id: 'deals', visible: true })
   expect(displayOf(resetWidgets([widget]).find(({ id }) => id === 'giveaways')!).view).toBe('cards')

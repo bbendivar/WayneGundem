@@ -41,7 +41,7 @@ const show = (...shown: Partial<Widget>[]) =>
     ]),
   )
 const set = (settings: object) => localStorage.setItem('gundem-tercihler', JSON.stringify(settings))
-const stored = () => JSON.parse(localStorage.getItem('gundem-tercihler')!)
+const stored = () => JSON.parse(localStorage.getItem('gundem-ayarlar')!)
 
 function open(path = '/') {
   const api = mockApi({
@@ -207,5 +207,6 @@ it('yedek dosyasını onaydan sonra yükler, yabancı dosyayı reddeder', async 
   const backup = { app: 'gundem', version: 1, data: { 'gundem-tercihler': '{"team":"X"}' } }
   await userEvent.upload(input, new File([JSON.stringify(backup)], 'yedek.json', { type: 'application/json' }))
   expect(await screen.findByRole('button', { name: 'Yükle ve değiştir' })).toBeInTheDocument()
-  expect(stored().team).toBeNull()
+  // Onaydan önce hiçbir şey yazılmaz.
+  expect(localStorage.getItem('gundem-ayarlar')).toBeNull()
 })

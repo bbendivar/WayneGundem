@@ -9,7 +9,9 @@ pub mod games;
 pub mod http;
 pub mod news;
 pub mod prices;
+pub mod quakes;
 pub mod rss;
+pub mod screen;
 pub mod social;
 pub mod sports;
 pub mod weather;
@@ -134,6 +136,37 @@ pub const IZMIR: Provider = Provider {
     url: "https://kultursanat.izmir.bel.tr",
 };
 
+pub const JOLPICA: Provider = Provider {
+    id: "jolpica",
+    name: "Jolpica F1",
+    url: "https://github.com/jolpica/jolpica-f1",
+};
+pub const AFAD: Provider = Provider {
+    id: "afad",
+    name: "AFAD",
+    url: "https://deprem.afad.gov.tr/last-earthquakes.html",
+};
+pub const TVMAZE: Provider = Provider {
+    id: "tvmaze",
+    name: "TVmaze",
+    url: "https://www.tvmaze.com",
+};
+pub const ITUNES: Provider = Provider {
+    id: "itunes",
+    name: "Apple TV mağazası",
+    url: "https://tv.apple.com/tr",
+};
+pub const TMDB: Provider = Provider {
+    id: "tmdb",
+    name: "TMDB",
+    url: "https://www.themoviedb.org",
+};
+pub const WIKIDATA: Provider = Provider {
+    id: "wikidata",
+    name: "Wikidata",
+    url: "https://www.wikidata.org",
+};
+
 /// Harici adresler; testler yerel sunucuya yönlendirebilsin diye tek yerde.
 #[derive(Debug, Clone)]
 pub struct Endpoints {
@@ -157,6 +190,12 @@ pub struct Endpoints {
     pub geocoding: String,
     pub confs_tech: String,
     pub izmir: String,
+    pub jolpica: String,
+    pub afad: String,
+    pub tvmaze: String,
+    pub itunes: String,
+    pub tmdb: String,
+    pub wikidata: String,
 }
 
 impl Default for Endpoints {
@@ -183,6 +222,12 @@ impl Default for Endpoints {
             confs_tech: "https://raw.githubusercontent.com/tech-conferences/conference-data/main"
                 .into(),
             izmir: "https://openapi.izmir.bel.tr".into(),
+            jolpica: "https://api.jolpi.ca".into(),
+            afad: "https://deprem.afad.gov.tr".into(),
+            tvmaze: "https://api.tvmaze.com".into(),
+            itunes: "https://itunes.apple.com".into(),
+            tmdb: "https://api.themoviedb.org".into(),
+            wikidata: "https://query.wikidata.org".into(),
         }
     }
 }

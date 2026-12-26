@@ -1,4 +1,4 @@
-import { CalendarClock, ListChecks } from 'lucide-react'
+import { CalendarClock, ListChecks, ListOrdered } from 'lucide-react'
 import { useState } from 'react'
 import { NewsBrowser } from '@/components/news/news-browser'
 import { Block } from '@/components/shared/block'
@@ -8,10 +8,12 @@ import { EmptyState, ListSkeleton, QueryState } from '@/components/shared/states
 import { TabLinks } from '@/components/shared/tab-links'
 import { ChannelNote } from '@/components/sports/channel-note'
 import { FixtureList } from '@/components/sports/fixture-list'
+import { LeagueTable } from '@/components/sports/league-table'
 import { Button } from '@/components/ui/button'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { useSports } from '@/hooks/queries'
 import { useUrlFilters } from '@/hooks/use-url-filters'
-import { sportSchema } from '@/types/api'
+import { sportSchema, type League } from '@/types/api'
 import { resultsOf, SPORTS, upcomingOf, type Fixture } from '@/utils/sports'
 
 const FIRST_COUNT = 15
@@ -28,6 +30,27 @@ function LongList({ matches }: { matches: Fixture[] }) {
         </Button>
       )}
     </div>
+  )
+}
+
+/** Birden çok ligde tablo varsa yalnızca seçilen gösterilir; sonuçlar aşağı itilmez. */
+function Standings({ leagues }: { leagues: League[] }) {
+  const [chosen, setChosen] = useState('')
+  const league = leagues.find(({ id }) => id === chosen) ?? leagues[0]
+  if (!league) return null
+  return (
+    <Block title="Puan durumu" description={leagues.length === 1 ? league.name : undefined} icon={ListOrdered} tone="amber">
+      {leagues.length > 1 && (
+        <NativeSelect aria-label="Lig" className="mb-2" value={league.id} onChange={(event) => setChosen(event.target.value)}>
+          {leagues.map(({ id, name }) => (
+            <NativeSelectOption key={id} value={id}>
+              {name}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      )}
+      <LeagueTable league={league} />
+    </Block>
   )
 }
 
@@ -58,6 +81,7 @@ function Fixtures() {
               tabs={[
                 { label: 'Hepsi', to: '/spor', active: !sport },
                 ...SPORTS.map(({ id, label }) => ({ label, to: `/spor?spor=${id}`, active: id === sport })),
+                { label: 'Formula 1', to: '/formula-1', active: false },
               ]}
             />
             {sport && ofSport.length > 1 && (
@@ -88,9 +112,12 @@ function Fixtures() {
                 <ChannelNote matches={upcoming} />
                 <SourceFooter sources={sources} />
               </Block>
-              <Block title="Son sonuçlar" icon={ListChecks} tone="blue">
-                {results.length === 0 ? empty('Sonuç yok.') : <LongList key={league?.id ?? sport} matches={results} />}
-              </Block>
+              <div className="space-y-4">
+                <Standings leagues={shown.filter(({ table }) => table)} />
+                <Block title="Son sonuçlar" icon={ListChecks} tone="blue">
+                  {results.length === 0 ? empty('Sonuç yok.') : <LongList key={league?.id ?? sport} matches={results} />}
+                </Block>
+              </div>
             </div>
           </>
         )

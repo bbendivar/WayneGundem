@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use chrono::{Duration, Utc};
 use serde::Serialize;
 
-use super::{App, istanbul_date, merge_statuses, news::Hidden, trending};
+use super::{App, istanbul_date, merge_statuses, news::Hidden, stories, trending};
 use crate::models::{
     CalendarEvent, Category, EventKind, GameDeal, Giveaway, NewsItem, SourceStatus, TopicTrend,
 };
@@ -32,6 +32,8 @@ pub struct NewsSection {
 #[derive(Debug, Serialize)]
 pub struct Dashboard {
     pub latest: Vec<NewsItem>,
+    /// En çok yayıncının yazdığı olaylar; her zaman birleştirilmiştir.
+    pub top_stories: Vec<NewsItem>,
     pub sections: Vec<NewsSection>,
     pub giveaways: Vec<Giveaway>,
     pub deals: Vec<GameDeal>,
@@ -57,7 +59,11 @@ fn balanced<'a>(items: impl Iterator<Item = &'a NewsItem>, per_source: usize) ->
 }
 
 impl App {
-    pub async fn dashboard(&self, hidden: &Hidden) -> (Dashboard, Vec<SourceStatus>) {
+    pub async fn dashboard(
+        &self,
+        hidden: &Hidden,
+        is_grouped: bool,
+    ) -> (Dashboard, Vec<SourceStatus>) {
         let now = Utc::now();
         let today = istanbul_date(now);
         let ((news, a), (giveaways, b), (deals, c), (events, d)) = tokio::join!(
@@ -66,7 +72,12 @@ impl App {
             self.deals(),
             self.calendar(today, today + Duration::days(90), None),
         );
+        let trending = trending::compute(&news, now, 8);
+        let stories = stories::group(news.clone());
+        let top_stories = stories::top(&stories, now, MAX_ITEMS);
+        let news = if is_grouped { stories } else { news };
         let dashboard = Dashboard {
+            top_stories,
             latest: news
                 .iter()
                 .filter(|i| i.language == "tr")
@@ -86,7 +97,7 @@ impl App {
                 .filter(|e| e.kind != EventKind::GameRelease)
                 .take(MAX_EVENTS)
                 .collect(),
-            trending: trending::compute(&news, now, 8),
+            trending,
         };
         (
             dashboard,

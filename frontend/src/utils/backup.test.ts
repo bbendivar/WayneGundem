@@ -4,15 +4,15 @@ import { createBackup, readBackup, restoreBackup } from './backup'
 beforeEach(() => localStorage.clear())
 
 it('yedek yalnızca uygulamanın kayıtlarını alır ve aynen geri yükler', () => {
-  localStorage.setItem('gundem-tercihler', '{"team":"Galatasaray"}')
+  localStorage.setItem('gundem-ayarlar', '{"team":"Galatasaray"}')
   localStorage.setItem('baska-uygulama', 'gizli')
   const text = JSON.stringify(createBackup(localStorage))
   expect(text).not.toContain('gizli')
 
-  localStorage.setItem('gundem-tercihler', '{}')
+  localStorage.setItem('gundem-ayarlar', '{}')
   localStorage.setItem('gundem-tema', 'dark')
   restoreBackup(readBackup(text)!, localStorage)
-  expect(localStorage.getItem('gundem-tercihler')).toBe('{"team":"Galatasaray"}')
+  expect(localStorage.getItem('gundem-ayarlar')).toBe('{"team":"Galatasaray"}')
   expect(localStorage.getItem('gundem-tema')).toBeNull()
   expect(localStorage.getItem('baska-uygulama')).toBe('gizli')
 })

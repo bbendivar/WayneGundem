@@ -16,7 +16,12 @@ import { Wishlist } from '@/components/saved/wishlist'
 import { Block } from '@/components/shared/block'
 import { SourceFooter } from '@/components/shared/source-info'
 import { EmptyState, GridSkeleton, ListSkeleton, QueryState } from '@/components/shared/states'
+import { QuakesWidget } from '@/components/quakes/quake-list'
+import { MoviesWidget, SeriesWidget } from '@/components/screen/screen-items'
+import { Formula1Widget } from '@/components/sports/formula1'
+import { TableWidget } from '@/components/sports/league-table'
 import { Button } from '@/components/ui/button'
+import { Videos } from '@/components/videos/videos'
 import { useAi, useEconomy, useFeed, useHappenings, useSocial, useSourceNews } from '@/hooks/queries'
 import { SourceLineContext } from '@/hooks/source-line'
 import { useSettings } from '@/hooks/use-settings'
@@ -224,6 +229,24 @@ function WidgetContent({ widget, data, sources, feeds }: DashboardProps & { widg
   switch (id) {
     case 'latest':
       return <CategoryNews items={data.latest} sources={sources} withCategory display={display} />
+    case 'top':
+      return data.top_stories.length === 0 ? (
+        <EmptyState sources={sources}>Şu anda birden çok yayıncının yazdığı haber yok.</EmptyState>
+      ) : (
+        <NewsRows items={data.top_stories.slice(0, display.count)} withCategory display={display} />
+      )
+    case 'table':
+      return <TableWidget leagueId={display.league} />
+    case 'f1':
+      return <Formula1Widget />
+    case 'quakes':
+      return <QuakesWidget display={display} />
+    case 'videos':
+      return <Videos display={display} />
+    case 'series':
+      return <SeriesWidget display={display} />
+    case 'movies':
+      return <MoviesWidget display={display} />
     case 'weather':
       return <WeatherBox />
     case 'followed':

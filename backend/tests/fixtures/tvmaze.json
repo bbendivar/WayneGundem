@@ -1,0 +1,88 @@
+[
+ {
+  "id": 3806744,
+  "url": "https://www.tvmaze.com/episodes/3806744/uzak-sehir-3x16-79-bolum",
+  "name": "79. Bölüm",
+  "season": 3,
+  "number": 16,
+  "type": "regular",
+  "airdate": "2026-12-28",
+  "airtime": "20:00",
+  "airstamp": "2026-12-28T17:00:00+00:00",
+  "runtime": 150,
+  "rating": {
+   "average": null
+  },
+  "image": null,
+  "summary": null,
+  "show": {
+   "id": 80669,
+   "url": "https://www.tvmaze.com/shows/80669/uzak-sehir",
+   "name": "Uzak Şehir",
+   "type": "Scripted",
+   "language": "Turkish",
+   "genres": [],
+   "status": "Running",
+   "runtime": 150,
+   "averageRuntime": 150,
+   "premiered": "2024-11-11",
+   "ended": null,
+   "officialSite": "https://www.kanald.com.tr/uzak-sehir",
+   "schedule": {
+    "time": "20:00",
+    "days": [
+     "Monday"
+    ]
+   },
+   "rating": {
+    "average": null
+   },
+   "weight": 88,
+   "network": {
+    "id": 417,
+    "name": "Kanal D",
+    "country": {
+     "name": "Turkey",
+     "code": "TR",
+     "timezone": "Europe/Istanbul"
+    },
+    "officialSite": "https://www.kanald.com.tr/"
+   },
+   "webChannel": null,
+   "dvdCountry": null,
+   "externals": {
+    "tvrage": null,
+    "thetvdb": 452840,
+    "imdb": "tt34063491"
+   },
+   "image": {
+    "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/638/1597031.jpg",
+    "original": "https://static.tvmaze.com/uploads/images/original_untouched/638/1597031.jpg"
+   },
+   "summary": "<p>Alya Albora arrives in the Albora lands of Mardin from Canada with her late husband's body and her five-year-old son, fulfilling his final wish. However, there is no return or escape from Albora. Cihan Albora, the head of the Albora family, may not remain indifferent to Alya's struggles, but he refuses to let her leave with her child. As Alya faces the dark past, hidden secrets, and the realities of the region, she finds herself in a fierce battle with her husband's family.</p>",
+   "updated": 1797858601,
+   "_links": {
+    "self": {
+     "href": "https://api.tvmaze.com/shows/80669"
+    },
+    "previousepisode": {
+     "href": "https://api.tvmaze.com/episodes/3806743",
+     "name": "78. Bölüm"
+    },
+    "nextepisode": {
+     "href": "https://api.tvmaze.com/episodes/3806744",
+     "name": "79. Bölüm"
+    }
+   }
+  },
+  "_links": {
+   "self": {
+    "href": "https://api.tvmaze.com/episodes/3806744"
+   },
+   "show": {
+    "href": "https://api.tvmaze.com/shows/80669",
+    "name": "Uzak Şehir"
+   }
+  }
+ }
+]

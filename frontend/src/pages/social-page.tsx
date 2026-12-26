@@ -66,7 +66,7 @@ function Platforms({
             link={{ href: 'https://x.com/explore/tabs/trending', label: 'Gündemi X’te aç' }}
           >
             X, trend listesini yalnızca ücretli API ile veriyor (Aralık 2026’da istek başına 0,010
-            $). Kendi anahtarınızı <code>backend/.env</code> dosyasına <code>X_BEARER_TOKEN</code>{' '}
+            $). Kendi anahtarınızı GÜNDEM klasöründeki <code>.env</code> dosyasına <code>X_BEARER_TOKEN</code>{' '}
             olarak ekleyip backend’i yeniden başlatınca liste burada görünür.
           </Unavailable>
         )}

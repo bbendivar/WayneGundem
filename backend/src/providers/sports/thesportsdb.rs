@@ -3,12 +3,12 @@
 
 use std::time::Duration;
 
-use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
 use serde::{Deserialize, Serialize};
 
 use crate::{
     errors::ProviderError,
-    models::{Match, MatchStatus, Team},
+    models::{Match, MatchStatus, TableRow, Team},
     providers::{THESPORTSDB, http::Http, safe_url},
 };
 
@@ -27,6 +27,8 @@ pub struct LeagueInfo {
     /// Ligin Türkiye'deki yayıncıları. Maç bazında kanal veren açık bir kaynak yok;
     /// dayanaklar `docs/API_SOURCES.md` içindedir ve her sezon elle güncellenir.
     broadcasters: &'static [&'static str],
+    /// Kaynağın puan durumunu da verdiği futbol ligleri.
+    pub has_table: bool,
 }
 
 /// Yayıncı listesinin geçerli olduğu son gün (2026-27 sezonunun sonu).
@@ -54,6 +56,8 @@ const fn league(
         name,
         sport,
         broadcasters,
+        // Süper Lig, Premier League, La Liga.
+        has_table: matches!(id.as_bytes(), b"4339" | b"4328" | b"4335"),
     }
 }
 
@@ -102,6 +106,26 @@ struct Raw {
 }
 
 #[derive(Deserialize)]
+struct RawTable {
+    table: Option<Vec<RawRow>>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawRow {
+    int_rank: String,
+    str_team: String,
+    str_badge: Option<String>,
+    int_played: String,
+    int_win: String,
+    int_draw: String,
+    int_loss: String,
+    int_goals_for: String,
+    int_goals_against: String,
+    int_points: String,
+}
+
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Event {
     id_event: String,
@@ -138,7 +162,7 @@ impl Client<'_> {
         Ok(raw.events.unwrap_or_default())
     }
 
-    async fn round(
+    pub async fn round(
         &self,
         league: &str,
         round: u32,
@@ -146,6 +170,22 @@ impl Client<'_> {
     ) -> Result<Vec<Match>, ProviderError> {
         let query = [("id", league), ("r", &round.to_string()), ("s", season)];
         Ok(convert(self.events("eventsround.php", &query).await?))
+    }
+
+    /// Ücretsiz katman yalnızca ilk beş takımı verir.
+    pub async fn table_top(
+        &self,
+        league: &str,
+        season: &str,
+    ) -> Result<Vec<TableRow>, ProviderError> {
+        tokio::time::sleep(self.interval).await;
+        let url = format!("{}/api/v1/json/123/lookuptable.php", self.base);
+        let raw: RawTable = self
+            .http
+            .json(&url, &[("l", league), ("s", season)])
+            .await?;
+        let rows = raw.table.unwrap_or_default();
+        Ok(rows.into_iter().filter_map(table_row).collect())
     }
 
     /// Sıradaki maçın haftası, bir önceki ve bir sonraki hafta. Bütünüyle bitmiş hafta `known` içinden alınır.
@@ -193,6 +233,33 @@ impl Event {
     fn round(&self) -> Option<u32> {
         self.int_round.as_ref()?.parse().ok().filter(|r| *r > 0)
     }
+}
+
+fn table_row(raw: RawRow) -> Option<TableRow> {
+    Some(TableRow {
+        rank: raw.int_rank.parse().ok()?,
+        team: Team {
+            name: raw.str_team,
+            badge_url: raw.str_badge.as_deref().and_then(safe_url),
+        },
+        played: raw.int_played.parse().ok()?,
+        won: raw.int_win.parse().ok()?,
+        drawn: raw.int_draw.parse().ok()?,
+        lost: raw.int_loss.parse().ok()?,
+        goals_for: raw.int_goals_for.parse().ok()?,
+        goals_against: raw.int_goals_against.parse().ok()?,
+        points: raw.int_points.parse().ok()?,
+    })
+}
+
+/// Avrupa ligleri yazın başlar: Aralık 2026 → "2026-2027".
+pub fn season_of(date: DateTime<Utc>) -> String {
+    let start = if date.month() >= 7 {
+        date.year()
+    } else {
+        date.year() - 1
+    };
+    format!("{start}-{}", start + 1)
 }
 
 fn sorted(mut matches: Vec<Match>) -> Vec<Match> {
@@ -278,6 +345,26 @@ mod tests {
         let day = |y, m, d| NaiveDate::from_ymd_opt(y, m, d).unwrap();
         assert_eq!(LEAGUES[0].broadcasters(day(2027, 5, 1)), ["beIN SPORTS"]);
         assert!(LEAGUES[0].broadcasters(day(2027, 8, 1)).is_empty());
+    }
+
+    #[test]
+    fn reads_the_official_top_five() {
+        let raw: RawTable = parse_json(include_bytes!(
+            "../../../tests/fixtures/sportsdb_table.json"
+        ))
+        .unwrap();
+        let rows: Vec<_> = raw
+            .table
+            .unwrap()
+            .into_iter()
+            .filter_map(table_row)
+            .collect();
+        assert_eq!(rows.len(), 5);
+        assert_eq!((&*rows[0].team.name, rows[0].points), ("Galatasaray", 39));
+        assert_eq!(
+            season_of("2027-05-01T00:00:00Z".parse().unwrap()),
+            "2026-2027"
+        );
     }
 
     #[test]

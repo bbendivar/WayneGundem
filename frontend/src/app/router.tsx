@@ -15,6 +15,12 @@ import { SearchPage } from '@/pages/search-page'
 import { SourcesPage } from '@/pages/sources-page'
 import { SocialPage } from '@/pages/social-page'
 import { SportsPage } from '@/pages/sports-page'
+import { SummaryPage } from '@/pages/summary-page'
+import { ScreenPage } from '@/pages/screen-page'
+import { VideosPage } from '@/pages/videos-page'
+import { QuakesPage } from '@/pages/quakes-page'
+import { Formula1Page } from '@/pages/formula1-page'
+import { SettingsPage } from '@/pages/settings-page'
 import { TechnologyPage } from '@/pages/technology-page'
 
 export const routes: RouteObject[] = [
@@ -23,6 +29,12 @@ export const routes: RouteObject[] = [
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: 'ozet', element: <SummaryPage /> },
+      { path: 'film-dizi', element: <ScreenPage /> },
+      { path: 'videolar', element: <VideosPage /> },
+      { path: 'depremler', element: <QuakesPage /> },
+      { path: 'formula-1', element: <Formula1Page /> },
+      { path: 'ayarlar', element: <SettingsPage /> },
       { path: 'kesfet', element: <DiscoverPage /> },
       { path: 'haberler', element: <NewsPage /> },
       { path: 'sosyal', element: <SocialPage /> },

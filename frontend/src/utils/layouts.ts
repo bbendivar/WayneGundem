@@ -13,6 +13,7 @@ type Choice = Pick<Widget, 'id' | 'style'>
 const PRESETS: Record<Exclude<LayoutId, 'genel'>, Choice[]> = {
   sabah: [
     { id: 'weather' },
+    { id: 'top' },
     { id: 'latest', style: { view: 'cards', width: 2, count: 6 } },
     { id: 'rates' },
     { id: 'followed' },
@@ -32,6 +33,8 @@ const PRESETS: Record<Exclude<LayoutId, 'genel'>, Choice[]> = {
     { id: 'team' },
     { id: 'matches' },
     { id: 'fixtures', style: { count: 20 } },
+    { id: 'table' },
+    { id: 'f1' },
     { id: 'news:sports', style: { count: 10 } },
     { id: 'followed' },
   ],

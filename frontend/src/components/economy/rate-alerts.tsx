@@ -6,7 +6,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { useEconomy } from '@/hooks/queries'
 import { useSettings, type RateAlert } from '@/hooks/use-settings'
 import { formatMoney } from '@/utils/format'
-import { RATE_OPTIONS, rateName, rateValue } from '@/utils/rates'
+import { RATE_OPTIONS, rateName, reachedAlerts } from '@/utils/rates'
 
 const MAX_ALERTS = 20
 const POLL_MS = 5 * 60_000
@@ -100,12 +100,8 @@ export function RateAlertEditor() {
 export function RateAlertBanner() {
   const { settings, update } = useSettings()
   const { alerts } = settings
-  const economy = useEconomy({ enabled: alerts.length > 0, refetchInterval: POLL_MS }).data?.data
-  const reached = alerts.flatMap((alert) => {
-    const value = economy ? rateValue(economy, alert.code) : null
-    if (value === null) return []
-    return (alert.direction === 'above' ? value >= alert.value : value <= alert.value) ? [{ alert, value }] : []
-  })
+  const economy = useEconomy({ enabled: alerts.length > 0, pollMs: POLL_MS }).data?.data
+  const reached = economy ? reachedAlerts(economy, alerts) : []
   if (reached.length === 0) return null
   return (
     <ul role="status" aria-label="Kur alarmları" className="mb-4 space-y-2">

@@ -1,9 +1,11 @@
 import { cn } from 'cn'
 import { Tv } from 'lucide-react'
+import { CalendarButton } from '@/components/shared/calendar-button'
 import { ExternalLink } from '@/components/shared/external-link'
 import { RemoteImage } from '@/components/shared/remote-image'
 import type { Match } from '@/types/api'
 import { formatClock } from '@/utils/format'
+import { matchEntry } from '@/utils/ics'
 import { isAwaitingScore, sportOf, type Fixture } from '@/utils/sports'
 
 type SideProps = { team: Match['home']; score: number | null; isWinner: boolean; withBadge: boolean }
@@ -106,6 +108,9 @@ export function MatchList({
                 </p>
               )}
             </div>
+            {match.status === 'scheduled' && !status && (
+              <CalendarButton entry={matchEntry(match)} />
+            )}
           </li>
         )
       })}

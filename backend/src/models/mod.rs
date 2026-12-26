@@ -111,6 +111,15 @@ pub struct NewsItem {
     pub language: &'static str,
     pub published_at: Option<DateTime<Utc>>,
     pub source: SourceRef,
+    /// Aynı olayı anlatan öteki yayıncılar; yalnızca birleştirme istendiğinde dolar.
+    pub related: Vec<RelatedArticle>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct RelatedArticle {
+    pub title: String,
+    pub url: String,
+    pub source: SourceRef,
 }
 
 /// Kullanıcının eklediği akışın haberi; konusu bilinmediği için kategorisi yoktur.
@@ -419,4 +428,106 @@ pub struct Happening {
     pub url: String,
     pub image_url: Option<String>,
     pub source: SourceRef,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Earthquake {
+    pub id: String,
+    pub place: String,
+    pub magnitude: f64,
+    pub depth_km: f64,
+    pub latitude: f64,
+    pub longitude: f64,
+    pub occurred_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct TableRow {
+    pub rank: u32,
+    pub team: Team,
+    pub played: u32,
+    pub won: u32,
+    pub drawn: u32,
+    pub lost: u32,
+    pub goals_for: u32,
+    pub goals_against: u32,
+    pub points: u32,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Race {
+    pub round: u32,
+    pub name: String,
+    pub circuit: String,
+    pub city: String,
+    pub country: String,
+    pub url: Option<String>,
+    pub date: NaiveDate,
+    pub starts_at: Option<DateTime<Utc>>,
+    pub qualifying_at: Option<DateTime<Utc>>,
+    pub sprint_at: Option<DateTime<Utc>>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct RaceResult {
+    pub position: u32,
+    pub driver: String,
+    pub team: String,
+    /// Süre, fark ya da yarış dışı kalma nedeni.
+    pub outcome: String,
+    pub points: f64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct LastRace {
+    pub name: String,
+    pub date: NaiveDate,
+    pub results: Vec<RaceResult>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct DriverStanding {
+    pub position: u32,
+    pub driver: String,
+    pub team: Option<String>,
+    pub points: f64,
+    pub wins: u32,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct TeamStanding {
+    pub position: u32,
+    pub team: String,
+    pub points: f64,
+    pub wins: u32,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Episode {
+    pub id: String,
+    pub show: String,
+    pub title: Option<String>,
+    pub season: Option<u32>,
+    pub number: Option<u32>,
+    pub airs_at: DateTime<Utc>,
+    pub channel: Option<String>,
+    pub url: String,
+    pub image_url: Option<String>,
+    /// Dizinin kendi resmî kanalı; bilinmiyorsa `None`.
+    pub youtube_url: Option<String>,
+    #[serde(skip)]
+    pub imdb_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Movie {
+    pub id: String,
+    pub title: String,
+    pub url: String,
+    pub image_url: Option<String>,
+    pub release_date: Option<NaiveDate>,
+    /// Fiyat ya da izleyici puanı.
+    pub note: Option<String>,
+    /// Resmî fragman; bilinmiyorsa `None`.
+    pub youtube_url: Option<String>,
 }
